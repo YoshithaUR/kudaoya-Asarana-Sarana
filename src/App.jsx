@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import Loader from './components/Loader';
+import ContactNavbar from './components/contactNav';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import About from './components/About';
@@ -60,6 +61,7 @@ function MainApp() {
   return (
     <div className="app">
       <Loader />
+      <ContactNavbar />
       <Navbar currentPage={currentPage} onNavigate={handleNavigate} />
       <main>
         {currentPage === 'history' ? (
