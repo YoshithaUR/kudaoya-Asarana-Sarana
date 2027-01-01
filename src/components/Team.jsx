@@ -1,135 +1,96 @@
 import { useState, useEffect } from 'react';
-import { Facebook, MessageCircle, Phone, Heart, ChevronLeft, ChevronRight, X } from 'lucide-react';
-import { homeImages } from '../assets/image';
+import { X } from 'lucide-react';
 import { useData } from '../context/DataContext';
 import '../styles/Team.css';
+
+const roleStyles = {
+    1: 'bg-[#FFD600] text-black border-black/40',
+    2: 'bg-blue-100 text-blue-800 border-blue-200',
+    3: 'bg-green-100 text-green-800 border-green-200',
+    4: 'bg-red-100 text-red-800 border-red-200',
+    5: 'bg-amber-100 text-amber-800 border-amber-200',
+};
 
 const Team = () => {
     const { siteData } = useData();
     const teamMembers = siteData?.team || [];
     const [activeMember, setActiveMember] = useState(null);
-    const [currentIndex, setCurrentIndex] = useState(0);
-    const [cardsToShow, setCardsToShow] = useState(3);
 
-    /* Responsiveness for slider */
     useEffect(() => {
-        const updateCards = () => {
-            if (window.innerWidth < 768) setCardsToShow(1);
-            else if (window.innerWidth < 1024) setCardsToShow(2);
-            else setCardsToShow(3);
-        };
-        updateCards();
-        window.addEventListener('resize', updateCards);
-        return () => window.removeEventListener('resize', updateCards);
-    }, []);
-
-    /* Auto Play Slider */
-    useEffect(() => {
-        if (activeMember || teamMembers.length === 0) return;
-        const maxIdx = Math.max(1, teamMembers.length - cardsToShow + 1);
-        const interval = setInterval(() => {
-            setCurrentIndex(prev => (prev + 1) % maxIdx);
-        }, 6500);
-        return () => clearInterval(interval);
-    }, [activeMember, cardsToShow, teamMembers]);
-
-    /* Lock body scroll when modal is open */
-    useEffect(() => {
-        if (activeMember) {
-            document.body.style.overflow = 'hidden';
-        } else {
+        document.body.style.overflow = activeMember ? 'hidden' : '';
+        return () => {
             document.body.style.overflow = '';
-        }
-        return () => { document.body.style.overflow = ''; };
+        };
     }, [activeMember]);
 
-    const nextSlide = () => {
-        setCurrentIndex(prev => (prev + 1) % (teamMembers.length - cardsToShow + 1));
-    };
-
-    const prevSlide = () => {
-        setCurrentIndex(prev => (prev - 1 < 0 ? Math.max(0, teamMembers.length - cardsToShow) : prev - 1));
-    };
-
     return (
-        <section className="team" id="team">
-            <div
-                className="section-bg-image"
-                style={{ backgroundImage: `url(${homeImages.img1})` }}
-                aria-hidden="true"
-            />
-            <div className="team-grid-bg" aria-hidden="true" />
-            <div className="team-orb" aria-hidden="true" />
-
-            <div className="team-container">
-                <div className="team-header">
-                    <div className="team-badge">
-                        <span className="team-badge-dot" />
-                        <span className="en-text">Community Members</span>
-                    </div>
-                    <h2 className="team-title">
-                        අපගේ <span className="team-title-accent">කණ්ඩායම</span>
+        <section id="team" className="w-full bg-[#F0F7F4] px-4 py-16 sm:px-6 lg:px-12">
+            <div className="mx-auto max-w-7xl space-y-10">
+                <header>
+                    <p className="mb-0 text-xs font-bold uppercase tracking-wider text-[#1D4ED8]">
+                        COMMUNITY LEADERS • අපගේ නායකත්වය
+                    </p>
+                    <h2 className="font-sinhala mb-0 mt-1 text-3xl font-bold text-neutral-900 sm:text-4xl">
+                        අපගේ කණ්ඩායම
                     </h2>
-                    <p className="team-desc si-text">
+                    <p className="font-sinhala mb-0 mt-1.5 max-w-xl text-sm text-neutral-600">
                         අපගේ සියලුම ව්‍යාපෘති පිටුපස සිටින ශක්තිය මේ කැපවූ නායකයින් හා සමාජිකයින් බව ආඩම්බරයෙන් සිහිපත් කරමු.
                     </p>
-                </div>
+                </header>
 
-                <div className="team-slider-wrapper">
-                    <div className="team-slider-viewport">
-                        <div
-                            className="team-slider-track"
-                            style={{
-                                transform: `translateX(-${currentIndex * (100 / cardsToShow)}%)`
-                            }}
+                <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+                    {teamMembers.map((member) => (
+                        <article
+                            key={member.id}
+                            className={`flex cursor-pointer flex-col gap-4 rounded-2xl border border-neutral-200/90 bg-white p-6 shadow-xs transition-shadow hover:shadow-md ${
+                                member.id === 5 ? 'lg:col-span-2' : ''
+                            }`}
+                            onClick={() => setActiveMember(member)}
                         >
-                            {teamMembers.map(member => (
-                                <div
-                                    key={member.id}
-                                    className="team-slide"
-                                    style={{ flex: `0 0 ${100 / cardsToShow}%` }}
-                                >
-                                    <div className="team-card" onClick={() => setActiveMember(member)}>
-                                        <div className="team-avatar-box">
-                                            <div className="team-avatar-border" />
-                                            <img
-                                                src={member.img}
-                                                alt={member.name}
-                                                className="team-avatar"
-                                                loading="lazy"
-                                            />
-                                            <div className="team-social-icon">
-                                                {member.icon}
-                                            </div>
-                                        </div>
-                                        <h3 className="team-name">{member.name}</h3>
-                                        <span className="team-role">{member.role}</span>
-                                        <p className="team-quote">{member.quote}</p>
+                            <div className="flex items-center gap-3.5">
+                                {member.id === 5 ? (
+                                    <div
+                                        className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-neutral-200 bg-[#0B1120] text-lg font-bold text-white"
+                                        aria-label={`Initials for ${member.name}`}
+                                    >
+                                        KH
                                     </div>
+                                ) : (
+                                    <img
+                                        src={member.img}
+                                        alt={member.name}
+                                        className="h-14 w-14 shrink-0 rounded-full border border-neutral-200 object-cover"
+                                        loading="lazy"
+                                    />
+                                )}
+                                <div className="min-w-0">
+                                    <h3 className="font-sinhala mb-0 text-lg font-bold leading-snug text-neutral-900">
+                                        {member.name}
+                                    </h3>
+                                    <span
+                                        className={`font-sinhala mt-1 inline-block rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${
+                                            roleStyles[member.id] || 'border-neutral-200 bg-neutral-100 text-neutral-700'
+                                        }`}
+                                    >
+                                        {member.role}
+                                    </span>
                                 </div>
-                            ))}
-                        </div>
-                    </div>
-
-                    <div className="team-slider-controls">
-                        <button className="team-nav-btn prev" onClick={prevSlide} aria-label="Previous member">
-                            <ChevronLeft size={28} />
-                        </button>
-                        <button className="team-nav-btn next" onClick={nextSlide} aria-label="Next member">
-                            <ChevronRight size={28} />
-                        </button>
-                    </div>
+                            </div>
+                            <p className="font-sinhala mb-0 text-sm leading-relaxed text-neutral-700">
+                                “{member.quote}”
+                            </p>
+                        </article>
+                    ))}
                 </div>
             </div>
 
-            {/* ── TEAM MEMBER POPUP MODAL ── */}
             <div
                 className={`team-modal-overlay ${activeMember ? 'active' : ''}`}
                 onClick={() => setActiveMember(null)}
             >
                 <div
                     className="team-modal-content"
-                    onClick={(e) => e.stopPropagation()}
+                    onClick={(event) => event.stopPropagation()}
                 >
                     <button
                         className="team-modal-close"

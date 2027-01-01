@@ -2,6 +2,12 @@
    RESET & BASE STYLES
    =================================== */
 @import url('https://fonts.googleapis.com/css2?family=Abhaya+Libre:wght@400;500;600;700;800&family=Noto+Sans+Sinhala:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800&display=swap');
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css";
+
+@theme {
+  --font-sinhala: "Abhaya Libre", "Noto Sans Sinhala", serif;
+}
 
 *,
 *::before,

@@ -1,155 +1,98 @@
-import { useState, useEffect } from 'react';
-import { Target, Heart, TrendingUp, ShieldCheck, HeartPulse, ChevronLeft, ChevronRight } from 'lucide-react';
+import { HandHeart, HeartHandshake, TrendingUp, ShieldCheck } from 'lucide-react';
 import aboutImg from '../assets/about-img.png';
 import { useData } from '../context/DataContext';
-import '../styles/About.css';
 
 const valuesData = [
     {
-        icon: <Heart size={24} strokeWidth={2.5} />,
+        icon: <HandHeart size={20} strokeWidth={2} aria-hidden="true" />,
+        color: 'bg-[#1D4ED8]',
         title: 'සහයෝගය',
-        text: 'එකිනෙකාට උදව් කිරීම'
+        text: 'එකිනෙකාට උදව් කිරීම',
     },
     {
-        icon: <Target size={24} strokeWidth={2.5} />,
+        icon: <HeartHandshake size={20} strokeWidth={2} aria-hidden="true" />,
+        color: 'bg-[#DC2626]',
         title: 'සේවාව',
-        text: 'ප්‍රජාවට කැප වීම'
+        text: 'ප්‍රජාවට කැප වීම',
     },
     {
-        icon: <TrendingUp size={24} strokeWidth={2.5} />,
+        icon: <TrendingUp size={20} strokeWidth={2} aria-hidden="true" />,
+        color: 'bg-[#15803D]',
         title: 'සංවර්ධනය',
-        text: 'අඛණ්ඩ තිරසාර වර්ධනය'
+        text: 'අඛණ්ඩ තිරසාර වර්ධනය',
     },
     {
-        icon: <ShieldCheck size={24} strokeWidth={2.5} />,
+        icon: <ShieldCheck size={20} strokeWidth={2} aria-hidden="true" />,
+        color: 'bg-[#7C2D12]',
         title: 'විශ්වාසය',
-        text: 'විනිවිදභාවයෙන් යුත් සේවය'
-    }
+        text: 'විනිවිදභාවයෙන් යුත් සේවය',
+    },
 ];
 
 const About = () => {
     const { siteData } = useData();
     const aboutData = siteData?.about || {};
 
-    const [currentIndex, setCurrentIndex] = useState(0);
-    const [isMobile, setIsMobile] = useState(window.innerWidth < 640);
-
-    useEffect(() => {
-        const handleResize = () => {
-            setIsMobile(window.innerWidth < 640);
-        };
-        window.addEventListener('resize', handleResize);
-        return () => window.removeEventListener('resize', handleResize);
-    }, []);
-
-    /* Auto Play Slider for mobile values */
-    useEffect(() => {
-        if (!isMobile) return;
-        const interval = setInterval(() => {
-            setCurrentIndex(prev => (prev + 1) % valuesData.length);
-        }, 4000);
-        return () => clearInterval(interval);
-    }, [isMobile]);
-
-    const nextSlide = () => {
-        setCurrentIndex(prev => (prev + 1) % valuesData.length);
-    };
-
-    const prevSlide = () => {
-        setCurrentIndex(prev => (prev - 1 < 0 ? valuesData.length - 1 : prev - 1));
-    };
-
     return (
-        <section className="about" id="about">
-
-            {/* ── Background Elements ── */}
-            <div className="about-grid-bg" aria-hidden="true" />
-            <div className="about-orb about-orb-1" aria-hidden="true" />
-            <div className="about-orb about-orb-2" aria-hidden="true" />
-
-            <div className="about-container">
-
-                {/* ── Section Header ── */}
-                <div className="about-header">
-                    <div className="about-badge">
-                        <span className="about-badge-dot" />
-                        <span className="en-text">{aboutData.eyebrow || 'Our Story'}</span>
+        <section id="about" className="w-full bg-[#F0F7F4] px-4 py-16 sm:px-6 lg:px-12">
+            <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 lg:grid-cols-[repeat(12,minmax(0,1fr))] lg:gap-12">
+                <div className="lg:col-span-[5]">
+                    <div className="overflow-hidden rounded-2xl border border-neutral-300/80 bg-white p-1.5 shadow-sm">
+                        <img
+                            src={aboutImg}
+                            alt="Kudaoya Community Support"
+                            className="aspect-[4/3] h-auto w-full rounded-xl object-cover"
+                        />
                     </div>
-                    <h2 className="about-title">
-                        {aboutData.titleLine1 || 'අපි'} <span className="about-title-accent">{aboutData.titleAccent || 'කවුද?'}</span>
-                    </h2>
-                    <p className="about-desc si-text">
-                        {aboutData.desc1 || 'කුඩාඔය අසරණ සරණ සමිතිය යනු හුදෙක් සංවිධානයක් පමණක් නොව, ජීවිත ආලෝකමත් කරන සැබෑ මානුෂීය බැඳීමකි.'}
-                    </p>
                 </div>
 
-                {/* ── Content Grid ── */}
-                <div className="about-content">
+                <div className="space-y-5 lg:col-span-[7]">
+                    <p className="mb-0 text-xs font-semibold uppercase tracking-wider text-neutral-600">
+                        {aboutData.eyebrow || 'OUR STORY & VISION'} • අපගේ ඉතිහාසය
+                    </p>
 
-                    {/* Left: Text & Values */}
-                    <div className="about-text-block">
-                        <h3 className="si-text">අපගේ ප්‍රධාන <span style={{ color: '#a5b4fc' }}>මෙහෙවර</span></h3>
+                    <h2 className="mb-0 text-3xl font-bold leading-tight text-neutral-900 sm:text-4xl">
+                        {aboutData.titleLine1 || 'අපගේ'}{' '}
+                        {aboutData.titleAccent || 'අරමුණ සහ ඉතිහාසය'}
+                    </h2>
 
-                        <p className="about-body-text si-text">
-                            {aboutData.desc1}
+                    <p className="mb-0 text-sm leading-relaxed text-neutral-700 sm:text-base">
+                        {aboutData.desc1 ||
+                            'කුඩාඔය අසරණ සරණ සමිතිය 1991 වසරේදී ප්‍රදේශවාසී ගම්වාසීන්ගේ සහයෝගයෙන් ආරම්භ කරන ලද නොමැකෙන සමාජ සත්කාරක සංවිධානයකි.'}
+                    </p>
+
+                    <div className="space-y-1.5 rounded-xl border border-neutral-200 border-l-4 border-l-[#FFD600] bg-white p-5 shadow-xs">
+                        <h3 className="mb-0 text-base font-bold text-neutral-900">
+                            අපගේ ප්‍රධාන මෙහෙවර
+                        </h3>
+                        <p className="mb-0 text-sm leading-relaxed text-neutral-600">
+                            {aboutData.desc2 ||
+                                'ග්‍රාමීය මට්ටමින් අසරණ වූ පවුල්වලට, වැඩිහිටියන්ට සහ පාසල් දරුවන්ට මූල්‍යමය හා ද්‍රව්‍යමය අතින් සහාය වීම අපගේ මූලික යුතුකමයි.'}
                         </p>
-                        <p className="about-body-text si-text">
-                            {aboutData.desc2}
-                        </p>
+                    </div>
 
-                        {/* Value Cards Slider / Grid */}
-                        <div className={`about-values-container ${isMobile ? 'is-slider' : ''}`}>
+                    <div className="grid grid-cols-1 gap-3.5 pt-1 sm:grid-cols-2">
+                        {valuesData.map((value) => (
                             <div
-                                className="about-values-track"
-                                style={isMobile ? { transform: `translateX(-${currentIndex * 100}%)` } : {}}
+                                key={value.title}
+                                className="flex items-center gap-3.5 rounded-xl border border-neutral-200/80 bg-white p-3.5 shadow-xs"
                             >
-                                {valuesData.map((val, idx) => (
-                                    <div key={idx} className="about-value-slide">
-                                        <div className="about-value-card">
-                                            <div className="value-icon-box">
-                                                {val.icon}
-                                            </div>
-                                            <h4 className="value-title si-text">{val.title}</h4>
-                                            <p className="value-text si-text">{val.text}</p>
-                                        </div>
-                                    </div>
-                                ))}
+                                <span
+                                    className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-white ${value.color}`}
+                                >
+                                    {value.icon}
+                                </span>
+                                <span className="min-w-0">
+                                    <span className="block text-sm font-bold text-neutral-900">
+                                        {value.title}
+                                    </span>
+                                    <span className="block text-xs text-neutral-600">
+                                        {value.text}
+                                    </span>
+                                </span>
                             </div>
-
-                            {isMobile && (
-                                <div className="about-slider-controls">
-                                    <button className="slider-nav-btn prev" onClick={prevSlide}>
-                                        <ChevronLeft size={20} />
-                                    </button>
-                                    <button className="slider-nav-btn next" onClick={nextSlide}>
-                                        <ChevronRight size={20} />
-                                    </button>
-                                </div>
-                            )}
-                        </div>
+                        ))}
                     </div>
-
-                    {/* Right: Visual Layout */}
-                    <div className="about-visual">
-                        <div className="about-img-glow" aria-hidden="true" />
-
-                        <div className="about-img-frame">
-                            <img src={aboutImg} alt="Kudaoya Community Support" />
-                            <div className="img-overlay" style={{ background: 'linear-gradient(to top, rgba(3,5,13,0.8), transparent)' }}></div>
-                        </div>
-
-                        {/* Floating Badge Overlay */}
-                        <div className="about-float-badge">
-                            <div className="float-badge-icon">
-                                <HeartPulse size={22} color="#fff" strokeWidth={2.5} />
-                            </div>
-                            <div className="float-badge-info">
-                                <h4 className="en-text">100%</h4>
-                                <p className="si-text">ප්‍රජා කැපවීම</p>
-                            </div>
-                        </div>
-                    </div>
-
                 </div>
             </div>
         </section>

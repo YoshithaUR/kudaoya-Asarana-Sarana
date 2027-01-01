@@ -1,11 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowRight, Play, Heart } from 'lucide-react';
+import { ArrowRight, Heart, Play } from 'lucide-react';
 import heroBg from '../assets/hero-bg.png';
 import { slideImages } from '../assets/image';
 import { useData } from '../context/DataContext';
-import '../styles/Hero.css';
 
-/* ── Simple animated counter hook ── */
 function useCounter(target, duration = 1800) {
     const [count, setCount] = useState(0);
     const rafRef = useRef(null);
@@ -15,7 +13,7 @@ function useCounter(target, duration = 1800) {
         const step = (ts) => {
             if (!start) start = ts;
             const progress = Math.min((ts - start) / duration, 1);
-            const ease = 1 - Math.pow(1 - progress, 3); // cubic ease-out
+            const ease = 1 - Math.pow(1 - progress, 3);
             setCount(Math.floor(ease * target));
             if (progress < 1) rafRef.current = requestAnimationFrame(step);
         };
@@ -34,133 +32,149 @@ function useCounter(target, duration = 1800) {
 const Hero = () => {
     const { siteData } = useData();
     const heroData = siteData?.hero || {};
-
     const members = useCounter(heroData.membersCount || 189);
     const years = useCounter(heroData.yearsCount || 35);
-    const lives = useCounter(heroData.projectsCount || 35);
-    const [currentSlide, setCurrentSlide] = useState(0);
+    const projects = useCounter(heroData.projectsCount || 35);
+    const [currentIndex, setCurrentIndex] = useState(0);
+    const [prevIndex, setPrevIndex] = useState(slideImages.length > 1 ? slideImages.length - 1 : 0);
 
     useEffect(() => {
-        if (!slideImages || slideImages.length === 0) return;
+        if (!slideImages || slideImages.length < 2) return undefined;
         const timer = setInterval(() => {
-            setCurrentSlide((prev) => (prev + 1) % slideImages.length);
-        }, 4500);
+            setPrevIndex(currentIndex);
+            setCurrentIndex((currentIndex + 1) % slideImages.length);
+        }, 5500);
         return () => clearInterval(timer);
-    }, []);
+    }, [currentIndex]);
 
-    const scrollToNext = () => {
-        const about = document.getElementById('about');
-        if (about) about.scrollIntoView({ behavior: 'smooth' });
+    const scrollToSection = (sectionId) => {
+        document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
     };
 
     return (
-        <section className="hero" id="home">
-            {/* ── Background Slideshow ── */}
-            <div className="hero-slideshow" aria-hidden="true">
-                {slideImages && slideImages.map((imgSrc, index) => (
-                    <div
-                        key={index}
-                        className={`hero-slide-bg ${index === currentSlide ? 'active' : ''}`}
-                        style={{ backgroundImage: `url(${imgSrc})` }}
-                    />
-                ))}
-                <div className="hero-slideshow-overlay" />
+        <section
+            id="home"
+            className="relative flex min-h-[600px] w-full items-center overflow-hidden bg-[#0B0B0B] text-white lg:min-h-[650px]"
+        >
+            <div className="absolute inset-0 z-0 overflow-hidden lg:left-[42%]" aria-hidden="true">
+                <div className="relative h-full w-full overflow-hidden">
+                    {slideImages?.length > 0 ? (
+                        slideImages.map((image, index) => {
+                            const isCurrent = index === currentIndex;
+                            const isPrevious = index === prevIndex;
+
+                            return (
+                                <img
+                                    key={image}
+                                    src={image}
+                                    alt=""
+                                    className={`absolute inset-0 h-full w-full object-cover object-center transition-all ${
+                                        isCurrent
+                                            ? 'z-10 scale-100 opacity-100 duration-[1500ms] ease-out'
+                                            : isPrevious
+                                              ? 'z-0 scale-105 opacity-40 blur-sm duration-1000 ease-in-out'
+                                              : 'z-0 scale-105 opacity-0 blur-sm duration-1000 ease-in-out'
+                                    }`}
+                                />
+                            );
+                        })
+                    ) : (
+                        <img src={heroBg} alt="" className="h-full w-full object-cover object-center" />
+                    )}
+                </div>
             </div>
 
-            {/* ── Background Panels ── */}
-            <div className="hero-panel-left" aria-hidden="true" />
-            <div className="hero-panel-right" aria-hidden="true" />
+            <div
+                className="absolute inset-0 z-[1] bg-gradient-to-b from-[#0B0B0B]/75 via-[#0B0B0B]/95 to-[#0B0B0B] lg:bg-gradient-to-r lg:from-[#0B0B0B] lg:via-[#0B0B0B]/95 lg:to-transparent"
+                aria-hidden="true"
+            />
 
-            {/* ── Ambient Orbs ── */}
-            <div className="hero-orb hero-orb-1" aria-hidden="true" />
-            <div className="hero-orb hero-orb-2" aria-hidden="true" />
-            <div className="hero-orb hero-orb-3" aria-hidden="true" />
+            <svg
+                className="absolute left-[calc(42%-1px)] top-0 z-10 hidden h-full w-36 lg:block"
+                viewBox="0 0 140 650"
+                preserveAspectRatio="none"
+                fill="none"
+                aria-hidden="true"
+            >
+                <path d="M0 0H112C24 120 24 530 112 650H0V0Z" fill="#0B0B0B" />
+                <path d="M112 0C24 120 24 530 112 650" stroke="#FFD600" strokeWidth="5" />
+                <path
+                    d="M132 0C44 120 44 530 132 650"
+                    stroke="white"
+                    strokeWidth="2"
+                    strokeDasharray="7 9"
+                />
+            </svg>
 
-            {/* ── Grid Overlay ── */}
-            <div className="hero-grid" aria-hidden="true" />
+            <svg
+                className="absolute bottom-0 left-0 z-10 h-24 w-full lg:hidden"
+                viewBox="0 0 400 96"
+                preserveAspectRatio="none"
+                fill="none"
+                aria-hidden="true"
+            >
+                <path d="M0 96V76C100 18 300 18 400 76V96H0Z" fill="#0B0B0B" />
+                <path d="M0 76C100 18 300 18 400 76" stroke="#FFD600" strokeWidth="4" />
+                <path
+                    d="M0 61C100 3 300 3 400 61"
+                    stroke="white"
+                    strokeWidth="2"
+                    strokeDasharray="7 9"
+                />
+            </svg>
 
-            {/* ── Floating Geometry ── */}
-            <div className="hero-shapes" aria-hidden="true">
-                <div className="hero-shape hero-shape-1" />
-                <div className="hero-shape hero-shape-2" />
-                <div className="hero-shape hero-shape-3" />
-            </div>
-
-            {/* ── Main Grid ── */}
-            <div className="hero-inner">
-
-                {/* ══ LEFT — Content ══ */}
-                <div className="hero-content">
-
-                    {/* Eyebrow */}
-                    <div className="hero-eyebrow">
-                        <span className="hero-eyebrow-dot" />
-                        <span className="en-text">{heroData.eyebrow || 'Empowering Communities Since 1991'}</span>
-                    </div>
-
-                    {/* Title */}
-                    <h1 className="hero-title">
-                        <span className="hero-title-line1">{heroData.titleLine1 || 'කුඩාඔය'}</span>
-                        <span className="hero-title-main">
-                            <span className="hero-title-accent">{heroData.titleAccent || 'අසරණ සරණ'}</span>
-                            {' '}
-                            <span className="hero-title-plain">{heroData.titlePlain || 'සමිතිය'}</span>
-                        </span>
-                    </h1>
-
-                    {/* Subtitle */}
-                    <p className="hero-subtitle si-text">
-                        {heroData.subtitle || 'නව ලොවක් කරා පියනගන අපගේ ගමනට ඔබත් එක්වන්න.'}
-                    </p>
-
-                    {/* CTA Buttons */}
-                    <div className="hero-cta">
-                        <button className="btn-hero-primary" onClick={() => document.getElementById('membership')?.scrollIntoView({ behavior: 'smooth' })}>
-                            <Heart size={18} />
-                            <span className="si-text">අප හා එක්වන්න</span>
-                            <ArrowRight size={16} />
-                        </button>
-                        <button className="btn-hero-ghost" onClick={() => document.getElementById('services')?.scrollIntoView({ behavior: 'smooth' })}>
-                            <Play size={15} fill="currentColor" />
-                            <span className="si-text">ව්‍යාපෘති බලන්න</span>
-                        </button>
-                    </div>
-
-                    {/* Stats */}
-                    <div className="hero-stats">
-                        <div className="hero-stat-item">
-                            <span className="stat-number">{members}+</span>
-                            <span className="stat-label si-text">සාමාජිකයින්</span>
-                        </div>
-                        <div className="stat-divider" />
-                        <div className="hero-stat-item">
-                            <span className="stat-number">{years}+</span>
-                            <span className="stat-label si-text">සේවා වසර</span>
-                        </div>
-                        <div className="stat-divider" />
-                        <div className="hero-stat-item">
-                            <span className="stat-number">{lives}+</span>
-                            <span className="stat-label si-text">ව්‍යාපෘති ගණන</span>
-                        </div>
-                    </div>
+            <div className="relative z-20 w-full max-w-2xl space-y-6 px-6 py-12 lg:px-12">
+                <div className="inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-1 text-xs font-medium text-neutral-900">
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#FFD600]" aria-hidden="true" />
+                    1991 සිට ප්‍රජා සේවයේ • පිළිමතලාව
                 </div>
 
-                {/* ══ RIGHT — Visual ══ */}
-                <div className="hero-visual">
-                    {/* Glow behind */}
-                    <div className="hero-img-glow" aria-hidden="true" />
+                <h1 className="mb-0 text-4xl font-bold leading-tight text-white sm:text-5xl lg:text-6xl">
+                    {heroData.titleLine1 || 'කුඩාඔය'}{' '}
+                    {heroData.titleAccent || 'අසරණ සරණ'}{' '}
+                    {heroData.titleAccent || 'සරණ'}{' '}
+                    {heroData.titlePlain || 'සමිතිය'}
+                </h1>
 
-                    {/* Main image only */}
-                    <div className="hero-img-frame">
-                        <img src={heroBg} alt="කුඩාඔය අසරණ සරණ සමිතිය" />
-                        <div className="hero-img-overlay" />
-                    </div>
+                <p className="mb-0 max-w-lg text-sm font-normal leading-relaxed text-neutral-300 sm:text-base">
+                    {heroData.subtitle ||
+                        'නව ලොවක් කරා පියනගන අපගේ ගමනට ඔබත් එක්වන්න. සහයෝගය සහ සංවර්ධනය තුළින් ශක්තිමත් හෙටක් ගොඩනගමු.'}
+                </p>
+
+                <div className="flex flex-wrap gap-3 pt-2">
+                    <button
+                        type="button"
+                        className="flex items-center gap-2 rounded-full border-0 bg-[#FFD600] px-6 py-2.5 text-sm font-semibold text-black transition-colors hover:bg-yellow-300"
+                        onClick={() => scrollToSection('membership')}
+                    >
+                        <Heart size={16} aria-hidden="true" />
+                        අප හා එක්වන්න
+                        <ArrowRight size={16} aria-hidden="true" />
+                    </button>
+                    <button
+                        type="button"
+                        className="rounded-full border-0 bg-white px-6 py-2.5 text-sm font-semibold text-black transition-colors hover:bg-neutral-100"
+                        onClick={() => scrollToSection('projects')}
+                    >
+                        ව්‍යාපෘති බලන්න
+                    </button>
                 </div>
 
+                <div className="grid w-full max-w-lg grid-cols-1 gap-2 pt-5 sm:grid-cols-3 lg:max-w-[calc(42vw-4rem)] lg:grid-cols-1 xl:max-w-[calc(42vw-4rem)] xl:grid-cols-3 2xl:max-w-lg">
+                    <div className="min-w-0 rounded-xl border border-white/10 bg-[#3B2118]/90 p-3.5">
+                        <span className="block text-2xl font-bold text-[#FFD600]">{years}+</span>
+                        <span className="whitespace-nowrap text-xs text-neutral-300">සේවා වසර (1991 සිට)</span>
+                    </div>
+                    <div className="min-w-0 rounded-xl border border-white/10 bg-[#3B2118]/90 p-3.5">
+                        <span className="block text-2xl font-bold text-white">{members}+</span>
+                        <span className="whitespace-nowrap text-xs text-neutral-300">සක්‍රීය සාමාජිකයින්</span>
+                    </div>
+                    <div className="min-w-0 rounded-xl border border-white/10 bg-[#3B2118]/90 p-3.5">
+                        <span className="block text-2xl font-bold text-white">{projects}+</span>
+                        <span className="whitespace-nowrap text-xs text-neutral-300">ව්‍යාපෘති ගණන</span>
+                    </div>
+                </div>
             </div>
-
-
-
         </section>
     );
 };

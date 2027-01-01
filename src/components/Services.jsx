@@ -1,17 +1,16 @@
 import { useState, useEffect } from 'react';
 import {
-    BookOpen, Stethoscope, Users, Briefcase, Sprout,
-    HeartHandshake, HandCoins, GraduationCap, ArrowRight, X, Info, ChevronLeft, ChevronRight,
-    Church, Flag, HandHeart, Mic
+    ArrowRight, Banknote, BriefcaseMedical, Flag, Flower2, GraduationCap,
+    Info, Landmark, Mic, Users, UsersRound, X
 } from 'lucide-react';
 
-import { useData } from '../context/DataContext';
 import '../styles/Services.css';
 
 const servicesData = [
     {
         id: 1,
-        icon: <HeartHandshake size={30} strokeWidth={2.2} />,
+        icon: <Flower2 size={20} strokeWidth={2.2} />,
+        iconClass: 'bg-[#7C2D12] text-white',
         title: 'අවමංගල්‍ය අරමුදල',
         shortDesc: 'අවමංගල්‍ය උත්සව සඳහා පහසුකම් හා උපකරණ ලබාදීම.',
 
@@ -43,7 +42,8 @@ const servicesData = [
     },
     {
         id: 2,
-        icon: <HandCoins size={30} strokeWidth={2.2} />,
+        icon: <Banknote size={20} strokeWidth={2.2} />,
+        iconClass: 'bg-[#FFD600] text-black',
         title: 'මූල්‍යාධාර',
         shortDesc: 'සාමාජිකයන්ගේ මූල්‍යමය අවශ්‍යතා වලදී ඊට අදාළ සහන සැපයීම.',
 
@@ -75,7 +75,8 @@ const servicesData = [
     },
     {
         id: 3,
-        icon: <GraduationCap size={30} strokeWidth={2.2} />,
+        icon: <GraduationCap size={20} strokeWidth={2.2} />,
+        iconClass: 'bg-[#1E40AF] text-white',
         title: 'අධ්‍යාපන පහසුකම්',
         shortDesc: 'ශිෂ්‍යත්ව සහ අ.පො.ස. සාමාන්‍ය පෙළ හා උසස් පෙළ විභාග සමත් වන දරු දැරියන්ට ශිෂ්‍යාධාර ලබාදීම.',
 
@@ -107,7 +108,8 @@ const servicesData = [
     },
     {
         id: 4,
-        icon: <Users size={30} strokeWidth={2.2} />,
+        icon: <Users size={20} strokeWidth={2.2} />,
+        iconClass: 'bg-[#15803D] text-white',
         title: 'ළමා හා ප්‍රජා සංවර්ධන',
         shortDesc: 'සංවිධානයේ අධීක්ෂණය යටතේ ළමා සමාජයක් පවත්වාගෙන යාම.',
 
@@ -139,7 +141,8 @@ const servicesData = [
     },
     {
         id: 5,
-        icon: <Stethoscope size={30} strokeWidth={2.2} />,
+        icon: <BriefcaseMedical size={20} strokeWidth={2.2} />,
+        iconClass: 'bg-[#BE123C] text-white',
         title: 'සෞඛ්‍ය සේවා',
         shortDesc: 'ප්‍රදේශවාසීන් සඳහා පෙරදිග හා බටහිර වෛද්‍ය ක්‍රම යටතේ නොමිලේ වෛද්‍ය සායන පැවැත්වීම.',
 
@@ -171,7 +174,8 @@ const servicesData = [
     },
     {
         id: 6,
-        icon: <Church size={30} strokeWidth={2.2} />,
+        icon: <Landmark size={20} strokeWidth={2.2} />,
+        iconClass: 'bg-[#7C2D12] text-white',
         title: 'ආගමික',
         shortDesc: 'ආගමික කටයුතු සඳහා මූල්‍යමය ආධාර සැපයීම.',
 
@@ -203,7 +207,8 @@ const servicesData = [
     },
     {
         id: 7,
-        icon: <Flag size={30} strokeWidth={2.2} />,
+        icon: <Flag size={20} strokeWidth={2.2} />,
+        iconClass: 'bg-[#FFD600] text-black',
         title: 'ජාතික',
         shortDesc: 'ළමා සමාජය හා ඒකාබද්ධව අවුරුදු උත්සව හා වෙනත් ජාතික උත්සව පැවැත්වීම.',
 
@@ -235,7 +240,8 @@ const servicesData = [
     },
     {
         id: 8,
-        icon: <HandHeart size={30} strokeWidth={2.2} />,
+        icon: <UsersRound size={20} strokeWidth={2.2} />,
+        iconClass: 'bg-[#15803D] text-white',
         title: 'සමාජ සේවා',
         shortDesc: 'මංමාවත් හා පොදු ස්ථාන ශ්‍රමදාන මගින් පිරිසිදු කිරීම.',
 
@@ -267,7 +273,8 @@ const servicesData = [
     },
     {
         id: 9,
-        icon: <Mic size={30} strokeWidth={2.2} />,
+        icon: <Mic size={20} strokeWidth={2.2} />,
+        iconClass: 'bg-[#1E40AF] text-white',
         title: 'දේශන',
         shortDesc: 'දිවයිනේ ප්‍රසිද්ධ දේශකවරුන්ගේ සහභාගීත්වයෙන් විවිධ විෂයන් ඔස්සේ සාමාජිකයන් දැනුවත් කිරීම.',
 
@@ -301,132 +308,78 @@ const servicesData = [
 ];
 
 const Services = () => {
-    const { siteData } = useData();
-    const activeServicesList = siteData?.services || servicesData;
-
     const [activeService, setActiveService] = useState(null);
-    const [currentIndex, setCurrentIndex] = useState(0);
-    const [cardsToShow, setCardsToShow] = useState(3);
 
-    /* Responsiveness for slider */
     useEffect(() => {
-        const updateCards = () => {
-            if (window.innerWidth < 768) setCardsToShow(1);
-            else if (window.innerWidth < 1024) setCardsToShow(2);
-            else setCardsToShow(3);
-        };
-        updateCards();
-        window.addEventListener('resize', updateCards);
-        return () => window.removeEventListener('resize', updateCards);
-    }, []);
-
-    /* Auto Play Slider */
-    useEffect(() => {
-        if (activeService) return; // pause if modal open
-        const interval = setInterval(() => {
-            setCurrentIndex(prev => (prev + 1) % Math.max(1, servicesData.length - cardsToShow + 1));
-        }, 4000);
-        return () => clearInterval(interval);
-    }, [activeService, cardsToShow]);
-
-    const nextSlide = () => {
-        setCurrentIndex(prev => (prev + 1) % Math.max(1, servicesData.length - cardsToShow + 1));
-    };
-
-    const prevSlide = () => {
-        setCurrentIndex(prev => (prev - 1 < 0 ? Math.max(0, servicesData.length - cardsToShow) : prev - 1));
-    };
-
-    /* Lock body scroll when modal is open */
-    useEffect(() => {
-        if (activeService) {
-            document.body.style.overflow = 'hidden';
-        } else {
+        document.body.style.overflow = activeService ? 'hidden' : '';
+        return () => {
             document.body.style.overflow = '';
-        }
-        return () => { document.body.style.overflow = ''; };
+        };
     }, [activeService]);
 
     return (
-        <section className="services" id="services">
-
-            {/* ── BG & Orbs ── */}
-            <div className="services-grid-bg" aria-hidden="true" />
-            <div className="services-orb" aria-hidden="true" />
-
-            <div className="services-container">
-
-                {/* ── Header ── */}
-                <div className="services-header">
-                    <div className="services-badge">
-                        <span className="services-badge-dot" />
-                        <span className="en-text">What We Do</span>
+        <section id="services" className="w-full bg-[#F1F6FA] px-4 py-16 sm:px-6 lg:px-12">
+            <div className="mx-auto max-w-7xl space-y-10">
+                <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+                    <div>
+                        <p className="mb-0 text-xs font-bold uppercase tracking-wider text-[#1D4ED8]">
+                            WHAT WE DO • සේවාවන්
+                        </p>
+                        <h2 className="font-sinhala mb-0 mt-1 text-3xl font-bold text-neutral-900 sm:text-4xl">
+                            අපගේ සේවාවන්
+                        </h2>
+                        <p className="font-sinhala mb-0 mt-1.5 max-w-xl text-sm text-neutral-600">
+                            ප්‍රජාවේ උන්නතිය උදෙසා අප විසින් අඛණ්ඩව දියත් කරනු ලබන ප්‍රජා සත්කාරක ව්‍යාපෘති සහ සේවාවන්.
+                        </p>
                     </div>
-                    <h2 className="services-title">
-                        අපගේ <span className="services-title-accent">සේවාවන්</span>
-                    </h2>
-                    <p className="services-desc si-text">
-                        ප්‍රජාවේ උන්නතිය උදෙසා අප විසින් අඛණ්ඩව දියත් කරනු ලබන ප්‍රජා සත්කාරක ව්‍යාපෘති සහ සේවාවන්.
-                    </p>
+                    <span className="font-sinhala inline-flex shrink-0 items-center rounded-full border border-black bg-[#FFD600] px-4 py-1.5 text-xs font-bold text-black">
+                        සේවා අංශ 09
+                    </span>
                 </div>
 
-                {/* ── Slider ── */}
-                <div className="services-slider-wrapper">
-
-                    <div className="services-slider-viewport">
-                        <div
-                            className="services-slider-track"
-                            style={{
-                                transform: `translateX(-${currentIndex * (100 / cardsToShow)}%)`
-                            }}
+                <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+                    {servicesData.map((service) => (
+                        <article
+                            key={service.id}
+                            className="flex flex-col justify-between rounded-2xl border border-neutral-200/90 bg-white p-6 shadow-xs transition-shadow hover:shadow-md"
                         >
-                            {servicesData.map((svc) => (
-                                <div
-                                    key={svc.id}
-                                    className="service-slide"
-                                    style={{ flex: `0 0 ${100 / cardsToShow}%` }}
-                                >
-                                    <div className="service-card">
-                                        <div className="service-icon-box">
-                                            {svc.icon}
-                                        </div>
-                                        <h3 className="service-title si-text">{svc.title}</h3>
-                                        <p className="service-description si-text">{svc.shortDesc}</p>
-
-                                        <button
-                                            className="btn-service-learn en-text"
-                                            onClick={() => setActiveService(svc)}
-                                        >
-                                            Learn More
-                                            <ArrowRight size={16} />
-                                        </button>
-                                    </div>
+                            <div>
+                                <div className="mb-3 flex items-center gap-3.5">
+                                    <span
+                                        className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg ${service.iconClass}`}
+                                    >
+                                        {service.icon}
+                                    </span>
+                                    <h3 className="font-sinhala mb-0 text-lg font-bold text-neutral-900">
+                                        {service.title}
+                                    </h3>
                                 </div>
-                            ))}
-                        </div>
-                    </div>
-
-                    <div className="services-slider-controls">
-                        <button className="slider-nav-btn prev" onClick={prevSlide} aria-label="Previous service">
-                            <ChevronLeft size={28} />
-                        </button>
-                        <button className="slider-nav-btn next" onClick={nextSlide} aria-label="Next service">
-                            <ChevronRight size={28} />
-                        </button>
-                    </div>
-
+                                <p className="font-sinhala mb-5 text-sm leading-relaxed text-neutral-600">
+                                    {service.shortDesc}
+                                </p>
+                            </div>
+                            <div className="border-t border-neutral-100 pt-3">
+                                <button
+                                    type="button"
+                                    className="font-sinhala flex items-center gap-1 border-0 bg-transparent p-0 text-xs font-semibold text-[#1D4ED8] hover:underline"
+                                    onClick={() => setActiveService(service)}
+                                >
+                                    වැඩිදුර තොරතුරු
+                                    <ArrowRight size={14} aria-hidden="true" />
+                                </button>
+                            </div>
+                        </article>
+                    ))}
                 </div>
-
             </div>
 
-            {/* ── FULL SCREEN MODAL ACTING AS "PAGE" ── */}
             <div
                 className={`service-modal-overlay ${activeService ? 'active' : ''}`}
                 onClick={() => setActiveService(null)}
             >
                 <div
                     className="service-modal-content"
-                    onClick={(e) => e.stopPropagation()} /* Prevent closing on panel click */
+                    onClick={(event) => event.stopPropagation()}
                 >
                     <button
                         className="btn-modal-close"
@@ -438,7 +391,6 @@ const Services = () => {
 
                     {activeService && (
                         <>
-                            {/* Modal Header */}
                             <div className="modal-header">
                                 <div className="modal-icon-box">
                                     {activeService.icon}
@@ -449,7 +401,6 @@ const Services = () => {
                                 </p>
                             </div>
 
-                            {/* Modal Body */}
                             <div className="modal-body">
                                 <h3 className="modal-section-title si-text">
                                     <Info size={18} color="#22d3ee" />
@@ -457,20 +408,23 @@ const Services = () => {
                                 </h3>
 
                                 <div className="modal-details-grid">
-                                    {activeService.details.map((detail, idx) => (
-                                        <div key={idx} className="modal-info-card">
+                                    {activeService.details.map((detail, index) => (
+                                        <div key={index} className="modal-info-card">
                                             <h4>{detail.h}</h4>
                                             <p>{detail.p}</p>
                                         </div>
                                     ))}
                                 </div>
 
-                                <h3 className="modal-section-title si-text" style={{ marginTop: '1rem', color: '#cbd5e1' }}>
+                                <h3
+                                    className="modal-section-title si-text"
+                                    style={{ marginTop: '1rem', color: '#cbd5e1' }}
+                                >
                                     වැඩසටහන් ඇතුළත් වන්නේ:
                                 </h3>
                                 <ul className="modal-bullet-list">
-                                    {activeService.bullets.map((bullet, idx) => (
-                                        <li key={idx} className="si-text">{bullet}</li>
+                                    {activeService.bullets.map((bullet, index) => (
+                                        <li key={index} className="si-text">{bullet}</li>
                                     ))}
                                 </ul>
                             </div>
@@ -478,7 +432,6 @@ const Services = () => {
                     )}
                 </div>
             </div>
-
         </section>
     );
 };
