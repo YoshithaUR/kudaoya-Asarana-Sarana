@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
-import { homeImages, communityMemberImages } from '../assets/image';
+import { communityMemberImages } from '../assets/image';
 
 const DataContext = createContext();
 
@@ -64,7 +64,7 @@ const defaultData = {
             id: 5,
             name: 'කරුනාතිලක හෙට්ටිආරච්චි',
             role: 'ගරු භාණ්ඩාගාරික',
-            img: 'https://ui-avatars.com/api/?name=Karunathilaka+H&background=1e293b&color=cbd5e1&size=256',
+            img: communityMemberImages.karunathilaka,
             quote: 'විශ්වාසය හා විනිවිදභාවය අප පදනමේ ප්‍රධාන ශක්තියයි. සමිතියෙන් ගන්නා යහපත් තීරණ අනුව මුදල් වියපැහැදම් කිරීම හා සමිතියේ මුදල් ආරක්ෂා කිරීම මාගේ ඒකායන අරමුණයි.',
             phone: '+94 77 567 8901'
         }
@@ -309,6 +309,7 @@ export const DataProvider = ({ children }) => {
     );
 };
 
+// eslint-disable-next-line react-refresh/only-export-components
 export const useData = () => {
     const context = useContext(DataContext);
     if (!context) {

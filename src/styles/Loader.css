@@ -1,163 +1,427 @@
 /* ============================================================
-   LOADER — Cinematic Preloader Styles
+   LOADER — Creative Gold, Crimson & Espresso Preloader
    ============================================================ */
+
 .loader-wrapper {
     position: fixed;
     inset: 0;
     z-index: 99999;
-    background: #02040a;
+    background: radial-gradient(circle at 50% 42%, #24160e 0%, #0e0a07 48%, #050403 100%);
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s ease;
+    padding: 1.5rem;
+    overflow: hidden;
+    transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+        filter 0.8s ease;
 }
 
 .loader-wrapper.fade-out {
     opacity: 0;
     pointer-events: none;
-    transform: scale(1.1);
+    transform: scale(1.05);
+    filter: blur(6px);
 }
 
+/* ── Subtle Heritage Sunburst Rays ── */
+.loader-rays {
+    position: absolute;
+    width: max(140vmax, 140vh);
+    height: max(140vmax, 140vh);
+    border-radius: 50%;
+    background: repeating-conic-gradient(
+        from 0deg,
+        rgba(255, 214, 0, 0.035) 0deg 6deg,
+        transparent 6deg 18deg
+    );
+    mask-image: radial-gradient(circle, rgba(0, 0, 0, 0.75) 0%, rgba(0, 0, 0, 0.25) 42%, transparent 68%);
+    -webkit-mask-image: radial-gradient(circle, rgba(0, 0, 0, 0.75) 0%, rgba(0, 0, 0, 0.25) 42%, transparent 68%);
+    animation: loaderRaysSpin 42s linear infinite;
+    pointer-events: none;
+}
+
+.loader-ambient-bg {
+    position: absolute;
+    width: min(720px, 95vw);
+    height: min(720px, 95vw);
+    border-radius: 50%;
+    background: radial-gradient(
+        circle,
+        rgba(255, 214, 0, 0.16) 0%,
+        rgba(190, 18, 60, 0.1) 38%,
+        transparent 70%
+    );
+    filter: blur(48px);
+    animation: loaderAuraBreath 3.6s ease-in-out infinite;
+    pointer-events: none;
+}
+
+/* ── Subtle Ornamental Viewport Frame ── */
+.loader-frame-border {
+    position: absolute;
+    inset: 1.25rem;
+    border: 1px solid rgba(255, 214, 0, 0.12);
+    border-radius: 1.25rem;
+    pointer-events: none;
+}
+
+.loader-corner {
+    position: absolute;
+    width: 22px;
+    height: 22px;
+    border-color: rgba(255, 214, 0, 0.65);
+    border-style: solid;
+}
+
+.loader-corner--tl {
+    top: -1px;
+    left: -1px;
+    border-width: 2.5px 0 0 2.5px;
+    border-top-left-radius: 1.25rem;
+}
+
+.loader-corner--tr {
+    top: -1px;
+    right: -1px;
+    border-width: 2.5px 2.5px 0 0;
+    border-top-right-radius: 1.25rem;
+}
+
+.loader-corner--bl {
+    bottom: -1px;
+    left: -1px;
+    border-width: 0 0 2.5px 2.5px;
+    border-bottom-left-radius: 1.25rem;
+}
+
+.loader-corner--br {
+    bottom: -1px;
+    right: -1px;
+    border-width: 0 2.5px 2.5px 0;
+    border-bottom-right-radius: 1.25rem;
+}
+
+/* ── Floating Golden Sparks ── */
+.loader-sparks {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.loader-spark {
+    position: absolute;
+    bottom: -12px;
+    border-radius: 50%;
+    background: #FFD600;
+    box-shadow: 0 0 10px rgba(255, 214, 0, 0.85);
+    opacity: 0;
+    animation: loaderSparkRise linear infinite;
+}
+
+/* ── Main Content Stack ── */
 .loader-content {
+    position: relative;
+    z-index: 10;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 2.5rem;
-    position: relative;
-    z-index: 10;
+    text-align: center;
+    gap: 1.5rem;
+    width: 100%;
+    max-width: 520px;
 }
 
-/* ── Logo Container ── */
-.loader-logo-container {
+/* ── Massive Heroic Logo Stage ── */
+.loader-logo-stage {
     position: relative;
-    width: 130px;
-    height: 130px;
+    width: clamp(250px, 46vw, 350px);
+    height: clamp(250px, 46vw, 350px);
     display: flex;
     align-items: center;
     justify-content: center;
 }
 
-.loader-icon {
-    color: #fff;
+.loader-aura {
+    position: absolute;
+    inset: -14%;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle,
+        rgba(255, 214, 0, 0.3) 0%,
+        rgba(190, 18, 60, 0.16) 44%,
+        transparent 72%
+    );
+    filter: blur(24px);
+    animation: loaderAuraBreath 2.8s ease-in-out infinite;
+}
+
+.loader-ring-dashed {
+    position: absolute;
+    inset: -10px;
+    border-radius: 50%;
+    border: 1.5px dashed rgba(255, 214, 0, 0.42);
+    animation: loaderRaysSpin 24s linear infinite reverse;
+}
+
+/* Orbiting Golden Jewel */
+.loader-orbit {
+    position: absolute;
+    inset: -10px;
+    border-radius: 50%;
+    animation: loaderRaysSpin 3.8s linear infinite;
+    pointer-events: none;
+}
+
+.loader-orbit-dot {
+    position: absolute;
+    top: -4px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #FFD600;
+    box-shadow:
+        0 0 12px #FFD600,
+        0 0 24px rgba(190, 18, 60, 0.8);
+}
+
+/* SVG Circular Progress Ring */
+.loader-progress-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+    filter: drop-shadow(0 0 10px rgba(255, 214, 0, 0.35));
+}
+
+.loader-ring-track {
+    fill: none;
+    stroke: rgba(255, 255, 255, 0.08);
+}
+
+.loader-ring-value {
+    fill: none;
+    stroke-linecap: round;
+    transition: stroke-dashoffset 120ms linear;
+}
+
+/* Massive Crisp Logo Badge */
+.loader-logo-badge {
+    position: relative;
     z-index: 2;
-    animation: loaderPulse 2s ease-in-out infinite;
+    width: clamp(192px, 35vw, 276px);
+    height: clamp(192px, 35vw, 276px);
+    border-radius: 50%;
+    background: #FFFFFF;
+    border: 5px solid #FFD600;
+    padding: clamp(8px, 1.4vw, 12px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow:
+        0 24px 64px rgba(0, 0, 0, 0.7),
+        0 0 0 7px rgba(190, 18, 60, 0.28),
+        0 0 46px rgba(255, 214, 0, 0.25);
+    animation: loaderLogoBreath 3s ease-in-out infinite;
 }
 
 .loader-logo-img {
-    width: 76px;
-    height: 76px;
+    width: 100%;
+    height: 100%;
     object-fit: contain;
-    z-index: 2;
     border-radius: 50%;
-    animation: loaderPulse 2s ease-in-out infinite;
+    display: block;
 }
 
-.loader-glow {
-    position: absolute;
-    width: 150%;
-    height: 150%;
-    background: radial-gradient(circle, rgba(99, 102, 241, 0.2) 0%, transparent 70%);
-    filter: blur(20px);
-    z-index: 0;
+/* ── Branding Text ── */
+.loader-branding {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.45rem;
 }
 
-.loader-circle-outer {
-    position: absolute;
-    inset: 0;
-    border: 3px solid rgba(129, 140, 248, 0.1);
-    border-radius: 50%;
-    border-top-color: #6366F1;
-    animation: loaderSpin 2s linear infinite;
+.loader-eyebrow-row {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
 }
 
-.loader-circle-inner {
-    position: absolute;
-    inset: 15px;
-    border: 3px solid rgba(217, 70, 239, 0.1);
-    border-radius: 50%;
-    border-bottom-color: #D946EF;
-    animation: loaderSpin 1.5s linear infinite reverse;
+.loader-line {
+    width: 28px;
+    height: 1.5px;
+    background: linear-gradient(90deg, transparent, #FFD600);
 }
 
-/* ── Text ── */
-.loader-text {
-    text-align: center;
-    animation: loaderTextFade 2s ease-in-out infinite;
+.loader-line--right {
+    background: linear-gradient(90deg, #FFD600, transparent);
 }
 
-.loader-text h2 {
-    font-size: 1.5rem;
-    font-weight: 800;
-    color: #fff;
-    margin-bottom: 0.5rem;
-    letter-spacing: -0.01em;
+.loader-eyebrow {
+    font-family: 'Noto Sans Sinhala', 'Inter', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: #FFD600;
+    text-transform: uppercase;
+}
+
+.loader-title {
+    margin: 0.15rem 0 0;
     font-family: 'Abhaya Libre', 'Noto Sans Sinhala', serif;
+    font-size: clamp(1.7rem, 4.4vw, 2.5rem);
+    font-weight: 800;
+    line-height: 1.2;
+    background: linear-gradient(90deg, #FFFFFF 0%, #FFE875 50%, #FFFFFF 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: loaderGoldText 4s linear infinite;
 }
 
-.loader-text p {
-    font-size: 0.9rem;
-    color: #94a3b8;
+.loader-subtitle {
+    margin: 0;
     font-family: 'Noto Sans Sinhala', sans-serif;
-    letter-spacing: 0.1em;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: rgba(255, 252, 247, 0.72);
+    letter-spacing: 0.05em;
 }
 
-/* ── Progress ── */
-.loader-progress-container {
-    width: 200px;
-    height: 4px;
-    background: rgba(255, 255, 255, 0.05);
-    border-radius: 999px;
+/* ── Sleek Live Progress Bar ── */
+.loader-progress-wrap {
+    width: min(340px, 84vw);
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    margin-top: 0.25rem;
+}
+
+.loader-progress-track {
+    width: 100%;
+    height: 7px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 214, 0, 0.18);
+    border-radius: 9999px;
     overflow: hidden;
     position: relative;
 }
 
-.loader-progress-bar {
+.loader-progress-fill {
+    position: relative;
     height: 100%;
-    background: linear-gradient(90deg, #6366F1, #D946EF);
-    transition: width 0.3s ease-out;
-    border-radius: 999px;
+    border-radius: 9999px;
+    background: linear-gradient(90deg, #7C2D12 0%, #BE123C 48%, #FFD600 100%);
+    transition: width 120ms linear;
+    overflow: hidden;
+    box-shadow: 0 0 12px rgba(255, 214, 0, 0.45);
 }
 
-.loader-progress-text {
+.loader-progress-fill::after {
+    content: '';
     position: absolute;
-    top: 10px;
-    left: 50%;
-    transform: translateX(-50%);
-    font-size: 0.75rem;
-    font-family: 'Inter', sans-serif;
-    font-weight: 700;
-    color: #4f567a;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.55) 50%,
+        transparent 100%
+    );
+    animation: loaderShimmer 1.3s ease-in-out infinite;
 }
 
-/* ── Animations ── */
-@keyframes loaderSpin {
+.loader-progress-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    font-size: 0.75rem;
+}
+
+.loader-status-text {
+    font-family: 'Noto Sans Sinhala', sans-serif;
+    color: rgba(255, 252, 247, 0.78);
+    font-weight: 500;
+}
+
+.loader-progress-percent {
+    font-family: 'Inter', sans-serif;
+    color: #FFD600;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+/* ── Keyframes ── */
+@keyframes loaderRaysSpin {
     to {
         transform: rotate(360deg);
     }
 }
 
-@keyframes loaderPulse {
-
+@keyframes loaderLogoBreath {
     0%,
     100% {
         transform: scale(1);
-        opacity: 1;
     }
-
     50% {
-        transform: scale(1.1);
-        opacity: 0.8;
+        transform: scale(1.03);
     }
 }
 
-@keyframes loaderTextFade {
-
+@keyframes loaderAuraBreath {
     0%,
     100% {
+        transform: scale(0.95);
+        opacity: 0.72;
+    }
+    50% {
+        transform: scale(1.08);
+        opacity: 1;
+    }
+}
+
+@keyframes loaderShimmer {
+    0% {
+        transform: translateX(-100%);
+    }
+    100% {
+        transform: translateX(100%);
+    }
+}
+
+@keyframes loaderGoldText {
+    0% {
+        background-position: 0% center;
+    }
+    100% {
+        background-position: 200% center;
+    }
+}
+
+@keyframes loaderSparkRise {
+    0% {
+        transform: translateY(0) scale(0.6);
+        opacity: 0;
+    }
+    15% {
         opacity: 0.8;
     }
+    80% {
+        opacity: 0.35;
+    }
+    100% {
+        transform: translateY(-95vh) scale(1.2);
+        opacity: 0;
+    }
+}
 
-    50% {
-        opacity: 1;
+@media (max-width: 480px) {
+    .loader-frame-border {
+        inset: 0.75rem;
     }
 }

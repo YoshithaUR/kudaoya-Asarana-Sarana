@@ -7,10 +7,12 @@ import slide2 from './home/slide/2.jpeg';
 import slide3 from './home/slide/3.jpeg';
 import slide4 from './home/slide/4.jpeg';
 import slide5 from './home/slide/5.jpeg';
-import sunil from './communityMember/sunil.jpeg';
-import aruna from './communityMember/aruna.jpeg';
-import thilaka from './communityMember/thilaka.jpeg';
+import anushasaka from './communityMember/anushasaka.png';
+import sunil from './communityMember/sunil.png';
+import aruna from './communityMember/aruna.png';
+import thilaka from './communityMember/thilaka.png';
 import ajithjay from './communityMember/ajith.png';
+import karunathilaka from './communityMember/karunathilaka.png';
 import logo from './logo.png';
 import contactbg from './contact/bg.jpg';
 import joinsection from './contact/join.jpg';
@@ -31,10 +33,12 @@ export const slideImages = [
 ];
 
 export const communityMemberImages = {
+    anushasaka,
     sunil,
     aruna,
     thilaka,
     ajithjay,
+    karunathilaka,
 };
 
 export const contactbgImages = {
