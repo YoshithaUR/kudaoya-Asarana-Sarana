@@ -1,16 +1,28 @@
 import { useState, useEffect } from 'react';
 import {
-    ArrowRight, Banknote, BriefcaseMedical, Flag, Flower2, GraduationCap,
-    Info, Landmark, Mic, Users, UsersRound, X
+    ArrowLeft, ArrowRight, Banknote, BriefcaseMedical, Flag, Flower2, GraduationCap,
+    Landmark, Mic, Users, UsersRound
 } from 'lucide-react';
+import {
+    FiArrowLeft,
+    FiArrowRight,
+    FiCheckCircle,
+    FiGrid,
+    FiMessageSquare,
+    FiX,
+} from 'react-icons/fi';
+import { homeImages, slideImages } from '../assets/image';
+import aboutImg from '../assets/about-img.png';
 
 import '../styles/Services.css';
 
 const servicesData = [
     {
         id: 1,
-        icon: <Flower2 size={20} strokeWidth={2.2} />,
-        iconClass: 'bg-[#7C2D12] text-white',
+        icon: <Flower2 size={22} strokeWidth={2.2} aria-hidden="true" />,
+        iconClass: 'service-card-icon--brown',
+        category: 'අවමංගල්‍ය',
+        image: slideImages[0],
         title: 'අවමංගල්‍ය අරමුදල',
         shortDesc: 'අවමංගල්‍ය උත්සව සඳහා පහසුකම් හා උපකරණ ලබාදීම.',
 
@@ -42,8 +54,10 @@ const servicesData = [
     },
     {
         id: 2,
-        icon: <Banknote size={20} strokeWidth={2.2} />,
-        iconClass: 'bg-[#FFD600] text-black',
+        icon: <Banknote size={22} strokeWidth={2.2} aria-hidden="true" />,
+        iconClass: 'service-card-icon--yellow',
+        category: 'මූල්‍ය',
+        image: slideImages[1],
         title: 'මූල්‍යාධාර',
         shortDesc: 'සාමාජිකයන්ගේ මූල්‍යමය අවශ්‍යතා වලදී ඊට අදාළ සහන සැපයීම.',
 
@@ -75,8 +89,10 @@ const servicesData = [
     },
     {
         id: 3,
-        icon: <GraduationCap size={20} strokeWidth={2.2} />,
-        iconClass: 'bg-[#1E40AF] text-white',
+        icon: <GraduationCap size={22} strokeWidth={2.2} aria-hidden="true" />,
+        iconClass: 'service-card-icon--blue',
+        category: 'අධ්‍යාපන',
+        image: slideImages[2],
         title: 'අධ්‍යාපන පහසුකම්',
         shortDesc: 'ශිෂ්‍යත්ව සහ අ.පො.ස. සාමාන්‍ය පෙළ හා උසස් පෙළ විභාග සමත් වන දරු දැරියන්ට ශිෂ්‍යාධාර ලබාදීම.',
 
@@ -108,8 +124,10 @@ const servicesData = [
     },
     {
         id: 4,
-        icon: <Users size={20} strokeWidth={2.2} />,
-        iconClass: 'bg-[#15803D] text-white',
+        icon: <Users size={22} strokeWidth={2.2} aria-hidden="true" />,
+        iconClass: 'service-card-icon--green',
+        category: 'ළමා හා ප්‍රජා',
+        image: slideImages[3],
         title: 'ළමා හා ප්‍රජා සංවර්ධන',
         shortDesc: 'සංවිධානයේ අධීක්ෂණය යටතේ ළමා සමාජයක් පවත්වාගෙන යාම.',
 
@@ -141,8 +159,10 @@ const servicesData = [
     },
     {
         id: 5,
-        icon: <BriefcaseMedical size={20} strokeWidth={2.2} />,
-        iconClass: 'bg-[#BE123C] text-white',
+        icon: <BriefcaseMedical size={22} strokeWidth={2.2} aria-hidden="true" />,
+        iconClass: 'service-card-icon--rose',
+        category: 'සෞඛ්‍ය',
+        image: slideImages[4],
         title: 'සෞඛ්‍ය සේවා',
         shortDesc: 'ප්‍රදේශවාසීන් සඳහා පෙරදිග හා බටහිර වෛද්‍ය ක්‍රම යටතේ නොමිලේ වෛද්‍ය සායන පැවැත්වීම.',
 
@@ -174,8 +194,10 @@ const servicesData = [
     },
     {
         id: 6,
-        icon: <Landmark size={20} strokeWidth={2.2} />,
-        iconClass: 'bg-[#7C2D12] text-white',
+        icon: <Landmark size={22} strokeWidth={2.2} aria-hidden="true" />,
+        iconClass: 'service-card-icon--brown',
+        category: 'ආගමික',
+        image: homeImages.img1,
         title: 'ආගමික',
         shortDesc: 'ආගමික කටයුතු සඳහා මූල්‍යමය ආධාර සැපයීම.',
 
@@ -207,8 +229,10 @@ const servicesData = [
     },
     {
         id: 7,
-        icon: <Flag size={20} strokeWidth={2.2} />,
-        iconClass: 'bg-[#FFD600] text-black',
+        icon: <Flag size={22} strokeWidth={2.2} aria-hidden="true" />,
+        iconClass: 'service-card-icon--yellow',
+        category: 'ජාතික',
+        image: homeImages.img2,
         title: 'ජාතික',
         shortDesc: 'ළමා සමාජය හා ඒකාබද්ධව අවුරුදු උත්සව හා වෙනත් ජාතික උත්සව පැවැත්වීම.',
 
@@ -240,8 +264,10 @@ const servicesData = [
     },
     {
         id: 8,
-        icon: <UsersRound size={20} strokeWidth={2.2} />,
-        iconClass: 'bg-[#15803D] text-white',
+        icon: <UsersRound size={22} strokeWidth={2.2} aria-hidden="true" />,
+        iconClass: 'service-card-icon--green',
+        category: 'සමාජ සේවා',
+        image: homeImages.img3,
         title: 'සමාජ සේවා',
         shortDesc: 'මංමාවත් හා පොදු ස්ථාන ශ්‍රමදාන මගින් පිරිසිදු කිරීම.',
 
@@ -273,8 +299,10 @@ const servicesData = [
     },
     {
         id: 9,
-        icon: <Mic size={20} strokeWidth={2.2} />,
-        iconClass: 'bg-[#1E40AF] text-white',
+        icon: <Mic size={22} strokeWidth={2.2} aria-hidden="true" />,
+        iconClass: 'service-card-icon--blue',
+        category: 'දේශන',
+        image: aboutImg,
         title: 'දේශන',
         shortDesc: 'දිවයිනේ ප්‍රසිද්ධ දේශකවරුන්ගේ සහභාගීත්වයෙන් විවිධ විෂයන් ඔස්සේ සාමාජිකයන් දැනුවත් කිරීම.',
 
@@ -308,7 +336,13 @@ const servicesData = [
 ];
 
 const Services = () => {
-    const [activeService, setActiveService] = useState(null);
+    const [activeIndex, setActiveIndex] = useState(0);
+    const [isPaused, setIsPaused] = useState(false);
+    const [modalIndex, setModalIndex] = useState(null);
+
+    const totalServices = servicesData.length;
+    const currentService = servicesData[activeIndex];
+    const activeService = modalIndex !== null ? servicesData[modalIndex] : null;
 
     useEffect(() => {
         document.body.style.overflow = activeService ? 'hidden' : '';
@@ -317,121 +351,355 @@ const Services = () => {
         };
     }, [activeService]);
 
+    useEffect(() => {
+        if (modalIndex === null) return undefined;
+
+        const handleKeyDown = (event) => {
+            if (event.key === 'Escape') {
+                setModalIndex(null);
+            } else if (event.key === 'ArrowLeft') {
+                setModalIndex((prev) => (prev - 1 + totalServices) % totalServices);
+            } else if (event.key === 'ArrowRight') {
+                setModalIndex((prev) => (prev + 1) % totalServices);
+            }
+        };
+
+        window.addEventListener('keydown', handleKeyDown);
+        return () => window.removeEventListener('keydown', handleKeyDown);
+    }, [modalIndex, totalServices]);
+
+    const handleModalPrev = () => {
+        setModalIndex((prev) => (prev - 1 + totalServices) % totalServices);
+    };
+
+    const handleModalNext = () => {
+        setModalIndex((prev) => (prev + 1) % totalServices);
+    };
+
+    const handleInquiryClick = () => {
+        setModalIndex(null);
+        setTimeout(() => {
+            document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+        }, 120);
+    };
+
+    useEffect(() => {
+        if (isPaused || activeService) return undefined;
+
+        const timer = setInterval(() => {
+            setActiveIndex((prev) => (prev + 1) % totalServices);
+        }, 5000);
+
+        return () => clearInterval(timer);
+    }, [isPaused, activeService, totalServices]);
+
+    const handlePrev = () => {
+        setActiveIndex((prev) => (prev - 1 + totalServices) % totalServices);
+    };
+
+    const handleNext = () => {
+        setActiveIndex((prev) => (prev + 1) % totalServices);
+    };
+
+    const visibleServices = Array.from({ length: 3 }, (_, offset) => {
+        const index = (activeIndex + offset) % totalServices;
+        return { service: servicesData[index], index, isActive: offset === 0 };
+    });
+
     return (
-        <section id="services" className="w-full bg-[#F1F6FA] px-4 py-16 sm:px-6 lg:px-12">
-            <div className="mx-auto max-w-7xl space-y-10">
-                <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-                    <div>
-                        <p className="mb-0 text-xs font-bold uppercase tracking-wider text-[#1D4ED8]">
-                            WHAT WE DO • සේවාවන්
-                        </p>
-                        <h2 className="font-sinhala mb-0 mt-1 text-3xl font-bold text-neutral-900 sm:text-4xl">
-                            අපගේ සේවාවන්
-                        </h2>
-                        <p className="font-sinhala mb-0 mt-1.5 max-w-xl text-sm text-neutral-600">
-                            ප්‍රජාවේ උන්නතිය උදෙසා අප විසින් අඛණ්ඩව දියත් කරනු ලබන ප්‍රජා සත්කාරක ව්‍යාපෘති සහ සේවාවන්.
-                        </p>
+        <section
+            id="services"
+            className="services-section"
+            onMouseEnter={() => setIsPaused(true)}
+            onMouseLeave={() => setIsPaused(false)}
+        >
+            {/* Dynamic Full-Bleed Background */}
+            {servicesData.map((service, index) => (
+                <img
+                    key={service.id}
+                    src={service.image}
+                    alt={service.title}
+                    aria-hidden={index !== activeIndex}
+                    className={`services-bg-image ${index === activeIndex ? 'is-active' : ''}`}
+                />
+            ))}
+
+            {/* Dark Overlay */}
+            <div className="services-overlay" aria-hidden="true" />
+
+            {/* Centered Header & Active Service Details */}
+            <div className="services-header">
+                <span className="services-eyebrow-pill">
+                    OUR SERVICES • අපගේ සේවාවන්
+                </span>
+
+                <h2 className="services-main-heading">
+                    අපගේ සේවාවන්
+                </h2>
+
+                <div className="services-divider" aria-hidden="true">
+                    <span className="services-divider-dash services-divider-dash--yellow" />
+                    <span className="services-divider-dash services-divider-dash--rose" />
+                    <span className="services-divider-dash services-divider-dash--brown" />
+                </div>
+
+                <div key={currentService.id} className="services-active-info">
+                    <div className="services-active-meta">
+                        <span className="services-active-num">
+                            {String(currentService.id).padStart(2, '0')}
+                        </span>
+                        <span className="services-active-category">
+                            {currentService.category}
+                        </span>
                     </div>
-                    <span className="font-sinhala inline-flex shrink-0 items-center rounded-full border border-black bg-[#FFD600] px-4 py-1.5 text-xs font-bold text-black">
-                        සේවා අංශ 09
-                    </span>
-                </div>
 
-                <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-                    {servicesData.map((service) => (
-                        <article
-                            key={service.id}
-                            className="flex flex-col justify-between rounded-2xl border border-neutral-200/90 bg-white p-6 shadow-xs transition-shadow hover:shadow-md"
-                        >
-                            <div>
-                                <div className="mb-3 flex items-center gap-3.5">
-                                    <span
-                                        className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg ${service.iconClass}`}
-                                    >
-                                        {service.icon}
-                                    </span>
-                                    <h3 className="font-sinhala mb-0 text-lg font-bold text-neutral-900">
-                                        {service.title}
-                                    </h3>
-                                </div>
-                                <p className="font-sinhala mb-5 text-sm leading-relaxed text-neutral-600">
-                                    {service.shortDesc}
-                                </p>
-                            </div>
-                            <div className="border-t border-neutral-100 pt-3">
-                                <button
-                                    type="button"
-                                    className="font-sinhala flex items-center gap-1 border-0 bg-transparent p-0 text-xs font-semibold text-[#1D4ED8] hover:underline"
-                                    onClick={() => setActiveService(service)}
-                                >
-                                    වැඩිදුර තොරතුරු
-                                    <ArrowRight size={14} aria-hidden="true" />
-                                </button>
-                            </div>
-                        </article>
-                    ))}
+                    <h3 className="services-active-title">
+                        {currentService.title}
+                    </h3>
+
+                    <p className="services-active-desc">
+                        {currentService.shortDesc}
+                    </p>
                 </div>
             </div>
 
-            <div
-                className={`service-modal-overlay ${activeService ? 'active' : ''}`}
-                onClick={() => setActiveService(null)}
-            >
-                <div
-                    className="service-modal-content"
-                    onClick={(event) => event.stopPropagation()}
-                >
-                    <button
-                        className="btn-modal-close"
-                        onClick={() => setActiveService(null)}
-                        aria-label="Close modal"
+            {/* Uniform 3-Card Auto-Sliding Row */}
+            <div className="services-cards-grid">
+                {visibleServices.map(({ service, index, isActive }) => (
+                    <article
+                        key={service.id}
+                        role="button"
+                        tabIndex={0}
+                        onClick={() => setActiveIndex(index)}
+                        onKeyDown={(event) => {
+                            if (event.key === 'Enter' || event.key === ' ') {
+                                event.preventDefault();
+                                setActiveIndex(index);
+                            }
+                        }}
+                        className={`service-slide-card ${isActive ? 'is-active' : ''}`}
                     >
-                        <X size={24} />
-                    </button>
+                        <div
+                            className={`service-card-icon ${
+                                isActive ? 'service-card-icon--active' : service.iconClass
+                            }`}
+                        >
+                            {service.icon}
+                        </div>
 
-                    {activeService && (
-                        <>
-                            <div className="modal-header">
-                                <div className="modal-icon-box">
-                                    {activeService.icon}
-                                </div>
-                                <h2 className="modal-title si-text">{activeService.title}</h2>
-                                <p className="modal-short-desc si-text">
-                                    {activeService.longDesc}
-                                </p>
-                            </div>
+                        <div className="service-card-body">
+                            <h3 className="service-card-title">
+                                {service.title}
+                            </h3>
+                            <p className="service-card-desc">
+                                {service.shortDesc}
+                            </p>
+                        </div>
 
-                            <div className="modal-body">
-                                <h3 className="modal-section-title si-text">
-                                    <Info size={18} color="#22d3ee" />
-                                    ප්‍රධාන අංශ
-                                </h3>
-
-                                <div className="modal-details-grid">
-                                    {activeService.details.map((detail, index) => (
-                                        <div key={index} className="modal-info-card">
-                                            <h4>{detail.h}</h4>
-                                            <p>{detail.p}</p>
-                                        </div>
-                                    ))}
-                                </div>
-
-                                <h3
-                                    className="modal-section-title si-text"
-                                    style={{ marginTop: '1rem', color: '#cbd5e1' }}
-                                >
-                                    වැඩසටහන් ඇතුළත් වන්නේ:
-                                </h3>
-                                <ul className="modal-bullet-list">
-                                    {activeService.bullets.map((bullet, index) => (
-                                        <li key={index} className="si-text">{bullet}</li>
-                                    ))}
-                                </ul>
-                            </div>
-                        </>
-                    )}
-                </div>
+                        <button
+                            type="button"
+                            onClick={(event) => {
+                                event.stopPropagation();
+                                setModalIndex(index);
+                            }}
+                            className="service-card-link"
+                        >
+                            විස්තර →
+                        </button>
+                    </article>
+                ))}
             </div>
+
+            {/* Bottom Controls */}
+            <div className="services-controls">
+                <button
+                    type="button"
+                    onClick={handlePrev}
+                    aria-label="Previous service"
+                    className="services-nav-btn"
+                >
+                    <ArrowLeft size={18} strokeWidth={2.5} aria-hidden="true" />
+                </button>
+
+                <span className="services-counter-pill">
+                    {String(activeIndex + 1).padStart(2, '0')} / {String(totalServices).padStart(2, '0')}
+                </span>
+
+                <button
+                    type="button"
+                    onClick={handleNext}
+                    aria-label="Next service"
+                    className="services-nav-btn"
+                >
+                    <ArrowRight size={18} strokeWidth={2.5} aria-hidden="true" />
+                </button>
+            </div>
+
+            {activeService && (
+                <div
+                    className="fixed inset-0 z-50 flex flex-col items-center justify-start overflow-y-auto bg-black/85 p-4 text-left backdrop-blur-sm sm:p-6"
+                    onClick={() => setModalIndex(null)}
+                    role="dialog"
+                    aria-modal="true"
+                    aria-label={activeService.title}
+                >
+                    <div className="my-auto flex w-full max-w-4xl flex-col items-center">
+                        {/* Top Quick-Switch Service Pills */}
+                        <div
+                            className="mb-3 flex max-w-4xl flex-wrap items-center justify-center gap-2 sm:mb-4"
+                            onClick={(event) => event.stopPropagation()}
+                        >
+                            {servicesData.map((service, idx) => (
+                                <button
+                                    key={service.id}
+                                    type="button"
+                                    onClick={() => setModalIndex(idx)}
+                                    className={`font-sinhala cursor-pointer rounded-full px-3.5 py-1.5 text-xs transition ${
+                                        idx === modalIndex
+                                            ? 'border-0 bg-[#FFD600] font-bold text-black'
+                                            : 'border border-white/15 bg-white/10 font-medium text-neutral-200 hover:bg-white/20'
+                                    }`}
+                                >
+                                    {String(service.id).padStart(2, '0')} • {service.category}
+                                </button>
+                            ))}
+                        </div>
+
+                        {/* Main Modal Card */}
+                        <div
+                            className="relative grid w-full max-w-4xl grid-cols-1 overflow-hidden rounded-3xl border-2 border-[#FFD600] shadow-2xl md:max-h-[calc(100vh-8rem)] md:grid-cols-12"
+                            onClick={(event) => event.stopPropagation()}
+                        >
+                            {/* Top Accent Gradient Strip */}
+                            <div
+                                className="absolute inset-x-0 top-0 z-20 h-1 bg-gradient-to-r from-[#FFD600] via-[#BE123C] to-[#7C2D12]"
+                                aria-hidden="true"
+                            />
+
+                            {/* Left Dark Visual Panel */}
+                            <div className="relative flex min-h-[260px] flex-col justify-between overflow-hidden bg-[#0E0D0B] p-6 text-white md:col-span-5">
+                                <img
+                                    src={activeService.image}
+                                    alt={activeService.title}
+                                    className="absolute inset-0 h-full w-full object-cover opacity-55"
+                                />
+                                <div
+                                    className="absolute inset-0 bg-gradient-to-t from-[#0E0D0B] via-[#0E0D0B]/50 to-[#0E0D0B]/30"
+                                    aria-hidden="true"
+                                />
+
+                                <div className="relative z-10 flex items-center justify-between gap-2">
+                                    <span className="rounded-full bg-[#FFD600] px-3 py-1 text-xs font-bold text-black">
+                                        {String(activeService.id).padStart(2, '0')}
+                                    </span>
+                                    <span className="font-sinhala rounded-full border border-white/20 bg-black/60 px-3 py-1 text-[11px] font-medium text-white">
+                                        {activeService.category}
+                                    </span>
+                                </div>
+
+                                <div className="relative z-10 space-y-2 pt-16">
+                                    <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#FFD600] text-black shadow-lg">
+                                        {activeService.icon}
+                                    </span>
+                                    <h3 className="font-heading m-0 text-2xl font-bold leading-tight text-white">
+                                        {activeService.title}
+                                    </h3>
+                                    <p className="font-sinhala m-0 text-xs text-neutral-300">
+                                        කුඩාඔය අසරණ සරණ සමිතිය • 1991 සිට
+                                    </p>
+                                </div>
+                            </div>
+
+                            {/* Right Light Details Panel */}
+                            <div className="flex min-h-0 flex-col bg-[#FFFCF7] text-neutral-900 md:col-span-7 md:max-h-[calc(100vh-8rem)]">
+                                {/* Scrollable Content */}
+                                <div className="flex flex-1 flex-col gap-4 p-5 sm:p-6 md:overflow-y-auto">
+                                    <div className="flex shrink-0 items-center justify-between gap-3">
+                                        <div className="flex items-center gap-2.5">
+                                            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#FCE7F3] text-[#BE123C]">
+                                                <FiGrid size={16} aria-hidden="true" />
+                                            </span>
+                                            <span className="font-sinhala text-xs font-bold uppercase tracking-wider text-[#7C2D12]">
+                                                SERVICE DETAILS • සේවා විස්තර
+                                            </span>
+                                        </div>
+
+                                        <button
+                                            type="button"
+                                            onClick={() => setModalIndex(null)}
+                                            aria-label="Close modal"
+                                            className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full border border-neutral-300 bg-[#F5EFE6] text-neutral-800 transition hover:bg-[#E7DDD0]"
+                                        >
+                                            <FiX size={18} aria-hidden="true" />
+                                        </button>
+                                    </div>
+
+                                    <div className="rounded-2xl border border-[#E5D7C3] border-l-4 border-l-[#BE123C] bg-[#F7EFE3] p-4 sm:p-5">
+                                        <p className="font-sinhala m-0 text-sm font-medium leading-relaxed text-neutral-800 sm:text-[15px]">
+                                            {activeService.longDesc}
+                                        </p>
+                                    </div>
+
+                                    <div className="space-y-2.5">
+                                        <h4 className="font-heading m-0 text-base font-bold text-neutral-900">
+                                            ප්‍රධාන ප්‍රතිලාභ සහ තොරතුරු
+                                        </h4>
+                                        <div className="space-y-2">
+                                            {activeService.bullets.map((bullet, idx) => (
+                                                <div
+                                                    key={idx}
+                                                    className="font-sinhala flex items-start gap-3 rounded-xl border border-[#E5D7C3] bg-white px-4 py-2.5 text-xs text-neutral-700 sm:text-sm"
+                                                >
+                                                    <FiCheckCircle
+                                                        size={16}
+                                                        className="mt-0.5 shrink-0 text-[#7C2D12]"
+                                                        aria-hidden="true"
+                                                    />
+                                                    <span>{bullet}</span>
+                                                </div>
+                                            ))}
+                                        </div>
+                                    </div>
+                                </div>
+
+                                {/* Pinned Bottom Navigation & Action Bar */}
+                                <div className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-t border-neutral-200 bg-[#FFFCF7] px-5 py-3.5 sm:px-6 sm:py-4">
+                                    <div className="flex items-center gap-2.5">
+                                        <button
+                                            type="button"
+                                            onClick={handleModalPrev}
+                                            className="font-sinhala flex cursor-pointer items-center gap-1.5 rounded-full border border-neutral-300 bg-[#F5EFE6] px-3.5 py-2 text-xs font-semibold text-neutral-900 transition hover:bg-[#E7DDD0] sm:px-4"
+                                        >
+                                            <FiArrowLeft size={14} aria-hidden="true" />
+                                            පෙර
+                                        </button>
+                                        <span className="whitespace-nowrap text-xs font-bold text-[#7C2D12]">
+                                            {String(modalIndex + 1).padStart(2, '0')} / {String(totalServices).padStart(2, '0')}
+                                        </span>
+                                        <button
+                                            type="button"
+                                            onClick={handleModalNext}
+                                            className="font-sinhala flex cursor-pointer items-center gap-1.5 rounded-full border border-neutral-300 bg-[#F5EFE6] px-3.5 py-2 text-xs font-semibold text-neutral-900 transition hover:bg-[#E7DDD0] sm:px-4"
+                                        >
+                                            ඊළඟ
+                                            <FiArrowRight size={14} aria-hidden="true" />
+                                        </button>
+                                    </div>
+
+                                    <button
+                                        type="button"
+                                        onClick={handleInquiryClick}
+                                        className="font-sinhala flex cursor-pointer items-center gap-2 whitespace-nowrap rounded-full border border-neutral-900 bg-[#FFD600] px-4 py-2 text-xs font-bold text-black transition hover:bg-yellow-300 sm:px-5 sm:py-2.5"
+                                    >
+                                        <FiMessageSquare size={14} aria-hidden="true" />
+                                        විමසීම් / දායක වන්න
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            )}
         </section>
     );
 };

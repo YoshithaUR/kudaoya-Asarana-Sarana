@@ -5,6 +5,7 @@ import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import About from './components/About';
 import Team from './components/Team';
+import ThemeSong from './components/theamSong';
 import Membership from './components/Membership';
 import Services from './components/Services';
 import Projects from './components/Projects';
@@ -15,7 +16,9 @@ import { DataProvider } from './context/DataContext';
 import './styles/App.css';
 
 function MainApp() {
-  const [currentPage, setCurrentPage] = useState('home');
+  const [currentPage, setCurrentPage] = useState(() =>
+    window.location.hash.toLowerCase() === '#history' ? 'history' : 'home',
+  );
 
   const checkRoute = () => {
     const hash = window.location.hash.toLowerCase();
@@ -27,7 +30,6 @@ function MainApp() {
   };
 
   useEffect(() => {
-    checkRoute();
     window.addEventListener('hashchange', checkRoute);
     window.addEventListener('popstate', checkRoute);
     return () => {
@@ -70,9 +72,10 @@ function MainApp() {
           <>
             <Hero />
             <About />
-            <Team />
-            <Membership />
             <Services />
+            <Team />
+            <ThemeSong />
+            <Membership />
             <Projects />
             <Contact />
           </>

@@ -1,328 +1,178 @@
 /* ============================================================
-   TEAM / COMMUNITY MEMBERS — Cinematic Redesign
+   TEAM / COMMUNITY LEADERS — Clean Open Grid Redesign
    ============================================================ */
 
-.team {
-    position: relative;
-    background: #03050d;
-    padding: 8rem 0;
-    overflow: hidden;
-    color: #e2e8f0;
+.team-section {
+    background: #FFFFFF;
+    padding: 4rem 1.5rem;
 }
 
-.section-bg-image {
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    opacity: 0.15;
-    /* Subtle background */
-    filter: saturate(0.5);
-}
-
-/* ── Background Effects ── */
-.team-grid-bg {
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-    background-image:
-        radial-gradient(rgba(129, 140, 248, 0.06) 1px, transparent 1px);
-    background-size: 40px 40px;
-    mask-image: linear-gradient(to bottom, transparent, black 15%, black 85%, transparent);
-    -webkit-mask-image: linear-gradient(to bottom, transparent, black 15%, black 85%, transparent);
-}
-
-.team-orb {
-    position: absolute;
-    width: 600px;
-    height: 600px;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(99, 102, 241, 0.12) 0%, transparent 70%);
-    filter: blur(80px);
-    z-index: 0;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    pointer-events: none;
-}
-
-/* ── Container ── */
 .team-container {
-    position: relative;
-    z-index: 10;
-    max-width: 100%;
-    margin: 0;
-    padding: 0 4rem;
-    box-sizing: border-box;
+    max-width: 1200px;
+    margin: 0 auto;
 }
 
 /* ── Header ── */
 .team-header {
-    text-align: center;
-    margin-bottom: 5rem;
+    text-align: left;
 }
 
-.team-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 0.4rem 1.25rem;
-    background: rgba(217, 70, 239, 0.1);
-    border: 1px solid rgba(217, 70, 239, 0.3);
-    border-radius: 9999px;
-    font-family: 'Inter', sans-serif;
+.team-eyebrow {
+    font-family: 'Inter', 'Noto Sans Sinhala', sans-serif;
     font-size: 0.75rem;
     font-weight: 700;
-    letter-spacing: 0.15em;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: #e879f9;
-    margin-bottom: 1.5rem;
+    color: #5C2C16;
+    margin: 0 0 0.5rem;
 }
 
-.team-badge-dot {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: #D946EF;
-    animation: pulse 2s infinite;
-}
-
-.team-title {
+.team-heading {
     font-family: 'Abhaya Libre', 'Noto Sans Sinhala', serif;
-    font-size: clamp(2rem, 4vw, 2.75rem);
-    font-weight: 800;
-    line-height: 1.1;
-    color: #ffffff;
-    margin-bottom: 1rem;
-}
-
-.team-title-accent {
-    background: linear-gradient(135deg, #e879f9, #818CF8);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-}
-
-.team-desc {
-    font-family: 'Noto Sans Sinhala', sans-serif;
-    font-size: 0.95rem;
-    color: #94a3b8;
-    max-width: 600px;
-    margin: 0 auto;
-    line-height: 1.7;
-}
-
-/* ── Slider Layout ── */
-.team-slider-wrapper {
-    position: relative;
-    width: 100%;
-    max-width: 1280px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 1.5rem;
-    margin: 0 auto;
-}
-
-.team-slider-viewport {
-    width: 100%;
-    overflow: hidden;
-    padding: 1rem 0;
-}
-
-.team-slider-track {
-    display: flex;
-    align-items: stretch;
-    transition: transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
-}
-
-.team-slide {
-    padding: 0 1rem;
-    box-sizing: border-box;
-    display: flex;
-    flex-direction: column;
-}
-
-/* ── Navigation Buttons ── */
-.team-slider-controls {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 1.5rem;
-    margin-top: 1.5rem;
-    width: 100%;
-}
-
-.team-nav-btn {
-    flex-shrink: 0;
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
-    background: rgba(15, 23, 42, 0.6);
-    border: 1px solid rgba(129, 140, 248, 0.3);
-    color: #a5b4fc;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
-    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-    z-index: 10;
-}
-
-.team-nav-btn:hover {
-    background: rgba(129, 140, 248, 0.15);
-    border-color: #818CF8;
-    color: #fff;
-    transform: scale(1.1);
-    box-shadow: 0 6px 20px rgba(99, 102, 241, 0.2);
-}
-
-.team-nav-btn:active {
-    transform: scale(0.95);
-}
-
-/* ── Team Card ── */
-.team-card {
-    position: relative;
-    background: rgba(15, 23, 42, 0.4);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    border: 1px solid rgba(129, 140, 248, 0.15);
-    border-radius: 1.25rem;
-    padding: 1.75rem 1.25rem;
-    text-align: center;
-    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-    overflow: hidden;
-    cursor: pointer;
-    display: flex;
-    flex-direction: column;
-    height: 100%;
-}
-
-.team-card::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(180deg, rgba(99, 102, 241, 0.05) 0%, transparent 100%);
-    opacity: 0;
-    transition: opacity 0.4s ease;
-}
-
-.team-card:hover {
-    transform: translateY(-8px);
-    border-color: rgba(129, 140, 248, 0.4);
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5), 0 0 20px rgba(99, 102, 241, 0.15);
-}
-
-.team-card:hover::before {
-    opacity: 1;
-}
-
-/* Avatar */
-.team-avatar-box {
-    position: relative;
-    width: 100px;
-    height: 100px;
-    margin: 0 auto 1.25rem;
-    z-index: 1;
-}
-
-.team-avatar-border {
-    position: absolute;
-    inset: -4px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, #6366F1, #D946EF);
-    opacity: 0.5;
-    transition: all 0.4s ease;
-    animation: spin 8s linear infinite;
-}
-
-.team-card:hover .team-avatar-border {
-    opacity: 1;
-    inset: -6px;
-    filter: blur(4px);
-}
-
-.team-avatar {
-    position: relative;
-    width: 100%;
-    height: 100%;
-    border-radius: 50%;
-    background: #1e293b;
-    /* Placeholder color before img loads */
-    border: 3px solid #03050d;
-    object-fit: cover;
-    z-index: 2;
-}
-
-/* Social Icon Float */
-.team-social-icon {
-    position: absolute;
-    bottom: 0;
-    right: 0;
-    width: 34px;
-    height: 34px;
-    background: linear-gradient(135deg, #6366F1, #8B5CF6);
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #fff;
-    border: 3px solid #03050d;
-    z-index: 3;
-    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-}
-
-.team-card:hover .team-social-icon {
-    transform: scale(1.15) rotate(-10deg);
-}
-
-/* Info */
-.team-name {
-    position: relative;
-    font-family: 'Inter', 'Noto Sans Sinhala', sans-serif;
-    font-size: 1.1rem;
+    font-size: 2.25rem;
     font-weight: 700;
-    color: #ffffff;
-    margin-bottom: 0.2rem;
-    z-index: 1;
+    line-height: 1.2;
+    color: #171717;
+    margin: 0 0 0.65rem;
 }
 
-.team-role {
-    position: relative;
+.team-subtext {
     font-family: 'Noto Sans Sinhala', sans-serif;
-    font-size: 0.85rem;
-    color: #a5b4fc;
-    font-weight: 500;
-    margin-bottom: 1rem;
-    z-index: 1;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: #525252;
+    max-width: 520px;
+    margin: 0;
+}
+
+/* ── Grid ── */
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3rem 2.5rem;
+    margin-top: 3rem;
+}
+
+/* ── Card (No outer border/box, clean open layout) ── */
+.team-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    cursor: pointer;
+}
+
+/* Circular Avatar */
+.team-avatar-ring {
+    width: 148px;
+    height: 148px;
+    border-radius: 50%;
+    margin: 0 auto 1.5rem;
+    padding: 5px;
+    background: #ffffff;
+    border: 2px solid var(--accent);
+    flex-shrink: 0;
+    transition: transform 0.25s ease;
+}
+
+.team-card:hover .team-avatar-ring {
+    transform: translateY(-4px);
+}
+
+.team-avatar-img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
     display: block;
 }
 
-.team-quote {
-    position: relative;
-    font-family: 'Noto Sans Sinhala', sans-serif;
-    font-size: 0.8rem;
-    color: #94a3b8;
-    line-height: 1.6;
-    z-index: 1;
-    font-style: italic;
-    flex: 1;
+.team-avatar-placeholder {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: #EFE7DC;
+    color: #7C2D12;
     display: flex;
     align-items: center;
     justify-content: center;
-}
-
-.team-quote strong {
+    font-family: 'Inter', sans-serif;
     font-weight: 700;
-    color: #f8fafc;
+    font-size: 1.5rem;
 }
 
-/* ── Team Member Modal Popup ── */
+/* Text Block */
+.team-card-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.team-card-name {
+    font-family: 'Abhaya Libre', 'Noto Sans Sinhala', serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    line-height: 1.3;
+    color: #171717;
+    margin: 0 0 0.2rem;
+}
+
+.team-card-role {
+    font-family: 'Noto Sans Sinhala', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--accent);
+    margin: 0 0 0.75rem;
+}
+
+.team-card-quote {
+    font-family: 'Noto Sans Sinhala', sans-serif;
+    font-size: 0.85rem;
+    line-height: 1.6;
+    color: #404040;
+    margin: 0 0 1.25rem;
+}
+
+/* Bottom Accent Bar */
+.team-card-bar {
+    margin-top: auto;
+    background: var(--accent);
+    color: #ffffff;
+    padding: 0.55rem 0.9rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.75rem;
+}
+
+.team-card-icons {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: #ffffff;
+}
+
+.team-card-icon-link {
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.2s ease;
+}
+
+.team-card-icon-link:hover {
+    opacity: 0.8;
+}
+
+.team-card-index {
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+}
+
+/* ============================================================
+   TEAM MEMBER MODAL POPUP
+   ============================================================ */
 .team-modal-overlay {
     position: fixed;
     inset: 0;
@@ -396,51 +246,59 @@
     width: 140px;
     height: 140px;
     margin-bottom: 1.5rem;
-}
-
-.team-modal-avatar-border {
-    position: absolute;
-    inset: -6px;
     border-radius: 50%;
-    background: linear-gradient(135deg, #6366F1, #D946EF);
-    animation: spin 8s linear infinite;
-    filter: blur(2px);
+    padding: 5px;
+    background: #ffffff;
+    border: 2px solid var(--accent, #BE123C);
 }
 
 .team-modal-avatar {
-    position: relative;
     width: 100%;
     height: 100%;
     border-radius: 50%;
     object-fit: cover;
-    border: 4px solid #0f172a;
-    z-index: 2;
+    display: block;
+}
+
+.team-modal-placeholder {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: #EFE7DC;
+    color: #7C2D12;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    font-size: 2rem;
 }
 
 .team-modal-role {
     display: inline-block;
     padding: 0.3rem 1rem;
-    background: rgba(129, 140, 248, 0.15);
-    border: 1px solid rgba(129, 140, 248, 0.3);
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
     border-radius: 9999px;
-    color: #a5b4fc;
+    color: #FFD600;
+    font-family: 'Noto Sans Sinhala', sans-serif;
     font-size: 0.85rem;
     font-weight: 600;
     margin-bottom: 0.5rem;
 }
 
 .team-modal-name {
-    font-family: 'Inter', 'Noto Sans Sinhala', sans-serif;
+    font-family: 'Abhaya Libre', 'Noto Sans Sinhala', serif;
     font-size: 1.6rem;
     font-weight: 800;
     color: #ffffff;
-    margin-bottom: 1rem;
+    margin: 0 0 1rem;
 }
 
 .team-modal-divider {
     width: 60px;
     height: 3px;
-    background: linear-gradient(90deg, #6366F1, #D946EF);
+    background: var(--accent, #BE123C);
     border-radius: 2px;
     margin-bottom: 1.5rem;
 }
@@ -450,49 +308,34 @@
     font-size: 0.95rem;
     line-height: 1.8;
     color: #cbd5e1;
-    font-style: italic;
-    background: rgba(255, 255, 255, 0.03);
+    background: rgba(255, 255, 255, 0.04);
     padding: 1.25rem 1.5rem;
     border-radius: 1rem;
-    border-left: 3px solid #818CF8;
-}
-
-.team-modal-quote strong {
-    font-weight: 700;
-    color: #ffffff;
-}
-
-/* Animations */
-@keyframes spin {
-    100% {
-        transform: rotate(360deg);
-    }
+    border-left: 3px solid var(--accent, #BE123C);
+    margin: 0;
 }
 
 /* ============================================================
    RESPONSIVE
    ============================================================ */
 @media (max-width: 1024px) {
-    .team-container {
-        padding: 0 2rem;
+    .team-grid {
+        grid-template-columns: repeat(2, 1fr);
     }
 }
 
 @media (max-width: 640px) {
-    .team {
-        padding: 4rem 0;
+    .team-section {
+        padding: 3rem 1.25rem;
     }
 
-    .team-container {
-        padding: 0 1rem;
+    .team-grid {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
     }
 
-    .team-slide {
-        padding: 0 0.5rem;
-    }
-
-    .team-header {
-        margin-bottom: 2.5rem;
+    .team-heading {
+        font-size: 1.9rem;
     }
 
     .team-modal-overlay {
@@ -505,13 +348,13 @@
     }
 
     .team-modal-avatar-box {
-        width: 100px;
-        height: 100px;
+        width: 104px;
+        height: 104px;
         margin-bottom: 1rem;
     }
 
     .team-modal-name {
-        font-size: 1.2rem;
+        font-size: 1.3rem;
     }
 
     .team-modal-role {
@@ -521,15 +364,5 @@
     .team-modal-quote {
         padding: 1rem;
         font-size: 0.88rem;
-    }
-}
-
-@media (max-width: 360px) {
-    .team-container {
-        padding: 0 0.5rem;
-    }
-
-    .team-title {
-        font-size: 1.8rem;
     }
 }

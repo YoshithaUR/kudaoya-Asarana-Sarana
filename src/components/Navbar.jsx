@@ -1,27 +1,24 @@
 import { createElement, useState, useEffect } from 'react';
 import {
-  FolderKanban,
-  HandHeart,
-  History,
-  House,
-  Info,
-  ChevronRight,
-  Mail,
-  Menu,
-  Users,
-  UserPlus,
-  X,
-} from 'lucide-react';
+  FiFolder,
+  FiHeart,
+  FiHome,
+  FiInfo,
+  FiMail,
+  FiMenu,
+  FiUserPlus,
+  FiUsers,
+  FiX,
+} from 'react-icons/fi';
 import { logoImg } from '../assets/image';
 
 const navLinks = [
-  { label: 'මුල් පිටුව', href: '#home', Icon: House },
-  { label: 'අප ගැන', href: '#about', Icon: Info },
-  { label: 'ඉතිහාසය', href: '#history', Icon: History },
-  { label: 'සේවාවන්', href: '#services', Icon: HandHeart },
-  { label: 'කණ්ඩායම', href: '#team', Icon: Users },
-  { label: 'ව්‍යාපෘති', href: '#projects', Icon: FolderKanban },
-  { label: 'සම්බන්ධ වන්න', href: '#contact', Icon: Mail },
+  { label: 'මුල් පිටුව', href: '#home', Icon: FiHome },
+  { label: 'අප ගැන', href: '#about', Icon: FiInfo },
+  { label: 'සේවාවන්', href: '#services', Icon: FiHeart },
+  { label: 'කණ්ඩායම', href: '#team', Icon: FiUsers },
+  { label: 'ව්‍යාපෘති', href: '#projects', Icon: FiFolder },
+  { label: 'සම්බන්ධ වන්න', href: '#contact', Icon: FiMail },
 ];
 
 const Navbar = ({ currentPage, onNavigate }) => {
@@ -89,8 +86,8 @@ const Navbar = ({ currentPage, onNavigate }) => {
   return (
     <>
       <nav
-        className={`sticky top-0 z-40 flex w-full items-center justify-between bg-white px-4 py-3 transition-transform duration-300 lg:px-8 ${
-          isScrolled ? 'shadow-md' : 'shadow-sm'
+        className={`sticky top-0 z-40 flex w-full items-center justify-between border-b border-white/10 bg-[#121212] px-4 py-3 transition-transform duration-300 lg:px-8 ${
+          isScrolled ? 'shadow-lg' : ''
         } ${isHidden ? '-translate-y-full' : 'translate-y-0'}`}
       >
         <a
@@ -98,45 +95,36 @@ const Navbar = ({ currentPage, onNavigate }) => {
           className="flex shrink-0 items-center gap-3 no-underline"
           onClick={(event) => handleNavClick(event, '#home')}
         >
-          <span className="flex h-12 w-12 items-center justify-center overflow-hidden rounded-full bg-[#FFD600] p-1.5">
-            <img src={logoImg} alt="" className="h-full w-full rounded-full object-contain" />
+          <span className="flex h-11 w-11 items-center justify-center overflow-hidden rounded-full bg-white p-0.5">
+            <img src={logoImg} alt="Kudaoya Logo" className="h-full w-full rounded-full object-contain" />
           </span>
           <span className="flex flex-col leading-tight">
-            <span className="font-sinhala whitespace-nowrap text-base font-semibold leading-tight text-neutral-900 sm:text-lg">
+            <span className="font-heading whitespace-nowrap text-base font-bold leading-tight text-white sm:text-lg">
               කුඩාඔය අසරණ සරණ
             </span>
-            <span className="font-sinhala whitespace-nowrap text-sm leading-tight text-neutral-500">
-             සතහට සෙත....
+            <span className="font-sinhala whitespace-nowrap text-xs font-medium leading-tight text-[#FFD600]">
+              සමාජ සේවා සමිතිය
             </span>
           </span>
         </a>
 
-        <ul className="hidden list-none items-center gap-0 rounded-full border border-neutral-200 bg-neutral-100 p-1 shadow-sm lg:flex xl:gap-1">
+        <ul className="hidden list-none items-center gap-1 rounded-full border border-white/10 bg-[#1F1F1F] p-1 lg:flex">
           {navLinks.map(({ label, href, Icon }) => (
             <li key={href}>
               <a
                 href={href}
                 aria-current={isActive(href) ? 'page' : undefined}
                 onClick={(event) => handleNavClick(event, href)}
-                className={`group font-sinhala flex items-center gap-1 whitespace-nowrap rounded-full px-2 py-1.5 text-xs transition-all duration-200 xl:gap-1.5 xl:px-3 xl:text-sm ${
+                className={`font-sinhala flex items-center gap-1.5 whitespace-nowrap rounded-full text-sm transition no-underline ${
                   isActive(href)
-                    ? 'bg-[#0F172A] px-3 font-semibold text-white shadow-md xl:px-4'
-                    : 'text-neutral-700 hover:bg-white hover:text-[#0B3C78] hover:shadow-sm'
+                    ? 'bg-[#FFD600] px-4 py-1.5 font-semibold text-black'
+                    : 'px-3 py-1.5 text-[#FFD600]/90 hover:text-white'
                 }`}
               >
-                <span
-                  className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-full transition-colors xl:h-6 xl:w-6 ${
-                    isActive(href)
-                      ? 'bg-[#FFD600] text-[#0F172A]'
-                      : 'text-neutral-500 group-hover:bg-[#FFD600]/40 group-hover:text-[#0B3C78]'
-                  }`}
-                >
-                  {createElement(Icon, {
-                    size: 14,
-                    className: 'h-3 w-3 xl:h-3.5 xl:w-3.5',
-                    'aria-hidden': true,
-                  })}
-                </span>
+                {createElement(Icon, {
+                  size: 15,
+                  'aria-hidden': true,
+                })}
                 <span>{label}</span>
               </a>
             </li>
@@ -146,21 +134,22 @@ const Navbar = ({ currentPage, onNavigate }) => {
         <div className="flex shrink-0 items-center gap-2">
           <button
             type="button"
-            className="font-sinhala hidden items-center gap-2 rounded-full border-0 bg-[#0B3C78] px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-[#082D5C] lg:flex"
+            className="font-sinhala hidden cursor-pointer items-center gap-2 rounded-full border-0 bg-[#BE123C] px-5 py-2 text-sm font-semibold text-white transition hover:bg-[#9F1239] lg:flex"
             onClick={(event) => handleNavClick(event, '#membership')}
           >
-            <UserPlus size={16} aria-hidden="true" />
+            <FiUserPlus size={16} aria-hidden="true" />
             අප හා එක්වන්න
           </button>
+
           <button
             type="button"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-neutral-200 bg-white text-neutral-900 lg:hidden"
+            className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-[#1F1F1F] text-white lg:hidden"
             onClick={() => setIsMobileMenuOpen((isOpen) => !isOpen)}
             aria-label={isMobileMenuOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={isMobileMenuOpen}
             aria-controls="mobile-navigation"
           >
-            {isMobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
+            {isMobileMenuOpen ? <FiX size={20} /> : <FiMenu size={20} />}
           </button>
         </div>
       </nav>
@@ -169,62 +158,49 @@ const Navbar = ({ currentPage, onNavigate }) => {
         <div className="fixed inset-0 z-50 lg:hidden">
           <button
             type="button"
-            className="absolute inset-0 h-full w-full border-0 bg-black/50"
+            className="absolute inset-0 h-full w-full border-0 bg-black/60"
             aria-label="Close navigation menu"
             onClick={() => setIsMobileMenuOpen(false)}
           />
           <aside
             id="mobile-navigation"
-            className="absolute right-0 top-0 flex h-full w-[min(22rem,88vw)] flex-col bg-white p-5 shadow-2xl"
+            className="absolute right-0 top-0 flex h-full w-[min(22rem,88vw)] flex-col border-l border-white/10 bg-[#121212] p-5 text-white shadow-2xl"
           >
-            <div className="mb-6 flex items-center justify-between">
+            <div className="mb-6 flex items-center justify-between border-b border-white/10 pb-4">
               <div className="flex items-center gap-3">
-                <span className="flex h-11 w-11 items-center justify-center overflow-hidden rounded-full bg-[#FFD600] p-1.5">
-                  <img src={logoImg} alt="" className="h-full w-full rounded-full object-contain" />
+                <span className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-full bg-white p-0.5">
+                  <img src={logoImg} alt="Kudaoya Logo" className="h-full w-full rounded-full object-contain" />
                 </span>
                 <span className="flex flex-col leading-tight">
-                  <span className="font-sinhala text-base font-semibold leading-tight text-neutral-900">කුඩාඔය අසරණ සරණ</span>
-                  <span className="font-sinhala text-sm leading-tight text-neutral-500">සමාජ සේවා සමිතිය</span>
+                  <span className="font-heading text-base font-bold text-white">කුඩාඔය අසරණ සරණ</span>
+                  <span className="font-sinhala text-xs text-[#FFD600]">සමාජ සේවා සමිතිය</span>
                 </span>
               </div>
               <button
                 type="button"
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-neutral-200 bg-white text-neutral-800"
+                className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-[#1F1F1F] text-white"
                 onClick={() => setIsMobileMenuOpen(false)}
                 aria-label="Close menu"
               >
-                <X size={18} />
+                <FiX size={18} />
               </button>
             </div>
 
-            <ul className="mt-4 flex list-none flex-col gap-2">
+            <ul className="flex list-none flex-col gap-2 p-0">
               {navLinks.map(({ label, href, Icon }) => (
                 <li key={href}>
                   <a
                     href={href}
                     aria-current={isActive(href) ? 'page' : undefined}
                     onClick={(event) => handleNavClick(event, href)}
-                    className={`group font-sinhala flex items-center gap-3 rounded-2xl border px-3 py-2.5 text-base transition-all duration-200 ${
+                    className={`font-sinhala flex items-center gap-3 rounded-xl px-4 py-2.5 text-sm transition no-underline ${
                       isActive(href)
-                        ? 'border-[#0F172A] bg-[#0F172A] font-semibold text-white shadow-md'
-                        : 'border-transparent text-neutral-700 hover:border-neutral-200 hover:bg-neutral-50 hover:text-[#0B3C78]'
+                        ? 'bg-[#FFD600] font-semibold text-black'
+                        : 'text-[#FFD600]/90 hover:bg-white/10 hover:text-white'
                     }`}
                   >
-                    <span
-                      className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition-colors ${
-                        isActive(href)
-                          ? 'bg-[#FFD600] text-[#0F172A]'
-                          : 'bg-neutral-100 text-neutral-500 group-hover:bg-[#FFD600]/40 group-hover:text-[#0B3C78]'
-                      }`}
-                    >
-                      {createElement(Icon, { size: 18, 'aria-hidden': true })}
-                    </span>
-                    <span className="flex-1">{label}</span>
-                    <ChevronRight
-                      size={16}
-                      className={isActive(href) ? 'text-[#FFD600]' : 'text-neutral-400'}
-                      aria-hidden="true"
-                    />
+                    {createElement(Icon, { size: 17, 'aria-hidden': true })}
+                    <span>{label}</span>
                   </a>
                 </li>
               ))}
@@ -232,10 +208,10 @@ const Navbar = ({ currentPage, onNavigate }) => {
 
             <button
               type="button"
-              className="font-sinhala mt-auto flex items-center justify-center gap-2 rounded-full border-0 bg-[#0B3C78] px-5 py-3 text-sm font-medium text-white hover:bg-[#082D5C]"
+              className="font-sinhala mt-auto flex cursor-pointer items-center justify-center gap-2 rounded-full border-0 bg-[#BE123C] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#9F1239]"
               onClick={(event) => handleNavClick(event, '#membership')}
             >
-              <UserPlus size={17} aria-hidden="true" />
+              <FiUserPlus size={17} aria-hidden="true" />
               අප හා එක්වන්න
             </button>
           </aside>
